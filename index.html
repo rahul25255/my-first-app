@@ -2,86 +2,518 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My First App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MyFirstApp • A.R. Rocky</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 400px; margin: 50px auto; padding: 20px; }
-    input, button { width: 100%; padding: 12px; margin-top: 10px; box-sizing: border-box; font-size: 16px; }
-    .hidden { display: none; }
-    .box { border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #f9fafb;
+      background: #0f172a;
+      overflow-x: hidden;
+      padding-bottom: 90px;
+    }
+
+    /* পেছনের ঝাপসা ছবি */
+    .bg-blur {
+      position: fixed;
+      inset: 0;
+      background: url('https://i.ibb.co.com/Cp0v6XrL/Gemini-Generated-Image-aaa091bb7d085506.jpg') center/cover no-repeat;
+      filter: blur(16px) brightness(0.42);
+      transform: scale(1.1);
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.88));
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* উপরের প্রফেশনাল হিরো ব্যানার */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .hero img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+    }
+
+    .hero-info h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hero-info p {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    /* কার্ড ডিজাইন */
+    .card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .card h2 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* লগইন ইনপুট */
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"]::placeholder {
+      color: #94a3b8;
+    }
+
+    /* বাটন */
+    .btn {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+      margin-top: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    /* স্ট্যাটাস গ্রিড */
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-box .label {
+      font-size: 11px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-box .value {
+      font-size: 24px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-top: 4px;
+    }
+
+    /* নেভিগেশন ট্যাব */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.07);
+      color: #cbd5e1;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #0ea5e9;
+      color: #fff;
+      border-color: #38bdf8;
+    }
+
+    /* মিনি গেমস এরিয়া */
+    .game-box {
+      text-align: center;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      margin-top: 8px;
+    }
+
+    .lucky-display {
+      font-size: 30px;
+      font-weight: 800;
+      color: #fbbf24;
+      margin: 10px 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* নিচে ফিক্সড ক্রিয়েটর ফুটার */
+    .creator-footer {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 452px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      z-index: 99;
+    }
+
+    .creator-footer img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #38bdf8;
+    }
+
+    .creator-footer span {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f8fafc;
+      letter-spacing: 0.3px;
+    }
+
+    .toast-msg {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #a7f3d0;
+      text-align: center;
+      min-height: 18px;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Screen 1: Login -->
-  <div id="loginScreen" class="box">
-    <h2>Login</h2>
-    <form id="loginForm">
-      <input type="text" id="email" placeholder="Username or Email" required />
-      <input type="password" id="password" placeholder="Password" required />
-      <button type="submit">Log In</button>
-    </form>
+  <div class="bg-blur"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="container">
+    <!-- ফ্রন্ট হিরো ব্যানার -->
+    <header class="hero">
+      <img src="https://i.ibb.co.com/Cp0v6XrL/Gemini-Generated-Image-aaa091bb7d085506.jpg" alt="A.R. Rocky" />
+      <div class="hero-info">
+        <h1>MyFirstApp Pro</h1>
+        <p>By A.R. Rocky • Rewards & Mini Games</p>
+      </div>
+    </header>
+
+    <!-- লগইন স্ক্রিন -->
+    <div id="loginView" class="card">
+      <h2>Welcome! Login to Start</h2>
+      <input type="text" id="usernameInput" placeholder="Enter your name..." />
+      <button class="btn btn-primary" onclick="loginUser()">Continue</button>
+    </div>
+
+    <!-- মূল অ্যাপ ড্যাশবোর্ড -->
+    <div id="appView" class="hidden">
+      <div class="card">
+        <h2>
+          <span id="welcomeText">Welcome, User</span>
+          <span style="font-size:12px;color:#38bdf8;">PRO</span>
+        </h2>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="label">Earned Points</div>
+            <div class="value" id="pointsDisplay">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="label">Ads Watched</div>
+            <div class="value" id="adsDisplay">0</div>
+          </div>
+        </div>
+
+        <button class="btn btn-success" onclick="watchAdEarn()">Earn (Watch Ad +10)</button>
+        <button class="btn btn-warning" id="dailyBonusBtn" onclick="claimDailyBonus()">Claim Daily Bonus (+25)</button>
+        <div class="toast-msg" id="statusMsg"></div>
+      </div>
+
+      <!-- ট্যাব বাটন -->
+      <div class="tabs">
+        <button class="tab-btn active" id="tabGamesBtn" onclick="switchTab('games')">Mini Games</button>
+        <button class="tab-btn" id="tabProfileBtn" onclick="switchTab('profile')">Account</button>
+      </div>
+
+      <!-- মিনি গেমস সেকশন -->
+      <div id="gamesSection" class="card">
+        <h2>🎮 Mini Games Zone</h2>
+
+        <!-- গেম ১: লাকি বক্স -->
+        <div class="game-box">
+          <div style="font-weight:600;color:#e2e8f0;">Lucky Box (Win 1–20 Points)</div>
+          <div class="lucky-display" id="luckyResult">🎁</div>
+          <button class="btn btn-primary" onclick="playLuckyBox()">Open Lucky Box</button>
+        </div>
+
+        <!-- গেম ২: ১০ সেকেন্ড ট্যাপ চ্যালেঞ্জ -->
+        <div class="game-box" style="margin-top:12px;">
+          <div style="font-weight:600;color:#e2e8f0;">10s Tap Challenge</div>
+          <div style="font-size:13px;color:#94a3b8;margin-top:4px;">
+            Time: <span id="tapTimer">10</span>s | Score: <span id="tapScore">0</span>
+          </div>
+          <button class="btn btn-success" id="tapBtn" onclick="handleTapGame()">Start Tap Game</button>
+        </div>
+      </div>
+
+      <!-- অ্যাকাউন্ট সেকশন -->
+      <div id="profileSection" class="card hidden">
+        <h2>👤 Your Profile</h2>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:10px;">
+          Name: <strong id="profileName" style="color:#fff;">-</strong>
+        </p>
+        <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;">
+          All your points and game scores are saved automatically on this device.
+        </p>
+        <button class="btn btn-danger" onclick="signOutUser()">Sign Out</button>
+      </div>
+    </div>
   </div>
 
-  <!-- Screen 2: Home -->
-  <div id="homeScreen" class="box hidden">
-    <h2 id="welcomeText">Welcome</h2>
-    <p>Earned Count: <strong id="earnCount">0</strong></p>
-    <button id="earnBtn" type="button">Earn (Test Ad)</button>
-    <button id="signOutBtn" type="button">Sign Out</button>
-  </div>
+  <!-- নিচের Creator কার্ড -->
+  <footer class="creator-footer">
+    <img src="https://i.ibb.co.com/Cp0v6XrL/Gemini-Generated-Image-aaa091bb7d085506.jpg" alt="A.R. Rocky" />
+    <span>Creator: A.R. Rocky</span>
+  </footer>
 
   <script>
-    const loginScreen = document.getElementById("loginScreen");
-    const homeScreen = document.getElementById("homeScreen");
-    const loginForm = document.getElementById("loginForm");
-    const welcomeText = document.getElementById("welcomeText");
-    const earnCountEl = document.getElementById("earnCount");
-    const earnBtn = document.getElementById("earnBtn");
-    const signOutBtn = document.getElementById("signOutBtn");
+    let user = localStorage.getItem('mfa_user') || '';
+    let points = parseInt(localStorage.getItem('mfa_points') || '0', 10);
+    let adsCount = parseInt(localStorage.getItem('mfa_ads') || '0', 10);
+    let lastBonusDate = localStorage.getItem('mfa_bonus_date') || '';
 
-    function showHome(user) {
-      loginScreen.classList.add("hidden");
-      homeScreen.classList.remove("hidden");
-      welcomeText.textContent = "Welcome, " + user;
-      earnCountEl.textContent = localStorage.getItem("demoEarn") || "0";
-    }
+    let tapRunning = false;
+    let tapTimeLeft = 10;
+    let tapCurrentScore = 0;
+    let tapInterval = null;
 
-    function showLogin() {
-      homeScreen.classList.add("hidden");
-      loginScreen.classList.remove("hidden");
-    }
+    function updateUI() {
+      if (user) {
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('appView').classList.remove('hidden');
+        document.getElementById('welcomeText').textContent = 'Welcome, ' + user;
+        document.getElementById('profileName').textContent = user;
+        document.getElementById('pointsDisplay').textContent = points;
+        document.getElementById('adsDisplay').textContent = adsCount;
 
-    const savedUser = localStorage.getItem("demoUser");
-    if (savedUser) {
-      showHome(savedUser);
-    }
-
-    loginForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const email = document.getElementById("email").value.trim();
-      localStorage.setItem("demoUser", email);
-      if (!localStorage.getItem("demoEarn")) {
-        localStorage.setItem("demoEarn", "0");
-      }
-      showHome(email);
-    });
-
-    earnBtn.addEventListener("click", function () {
-      if (window.AndroidBridge && typeof window.AndroidBridge.showAd === "function") {
-        window.AndroidBridge.showAd();
+        const today = new Date().toDateString();
+        const bonusBtn = document.getElementById('dailyBonusBtn');
+        if (lastBonusDate === today) {
+          bonusBtn.textContent = 'Daily Bonus Claimed ✓';
+          bonusBtn.disabled = true;
+          bonusBtn.style.opacity = '0.6';
+        } else {
+          bonusBtn.textContent = 'Claim Daily Bonus (+25)';
+          bonusBtn.disabled = false;
+          bonusBtn.style.opacity = '1';
+        }
       } else {
-        alert("Test Ad Shown! (Mobile wrapper will hook showAd here)");
+        document.getElementById('loginView').classList.remove('hidden');
+        document.getElementById('appView').classList.add('hidden');
       }
-      const nextCount = Number(localStorage.getItem("demoEarn") || "0") + 1;
-      localStorage.setItem("demoEarn", String(nextCount));
-      earnCountEl.textContent = String(nextCount);
-    });
+    }
 
-    signOutBtn.addEventListener("click", function () {
-      localStorage.removeItem("demoUser");
-      showLogin();
-    });
+    function saveData() {
+      localStorage.setItem('mfa_user', user);
+      localStorage.setItem('mfa_points', String(points));
+      localStorage.setItem('mfa_ads', String(adsCount));
+      localStorage.setItem('mfa_bonus_date', lastBonusDate);
+    }
+
+    function showMsg(text) {
+      const el = document.getElementById('statusMsg');
+      el.textContent = text;
+      setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 3000);
+    }
+
+    function loginUser() {
+      const name = document.getElementById('usernameInput').value.trim();
+      if (!name) return alert('Please enter your name');
+      user = name;
+      saveData();
+      updateUI();
+    }
+
+    function signOutUser() {
+      user = '';
+      localStorage.removeItem('mfa_user');
+      updateUI();
+    }
+
+    function watchAdEarn() {
+      adsCount += 1;
+      points += 10;
+      saveData();
+      updateUI();
+      showMsg('+10 Points added!');
+
+      if (window.AndroidBridge && typeof window.AndroidBridge.showAd === 'function') {
+        window.AndroidBridge.showAd();
+      }
+    }
+
+    function claimDailyBonus() {
+      const today = new Date().toDateString();
+      if (lastBonusDate === today) return;
+      lastBonusDate = today;
+      points += 25;
+      saveData();
+      updateUI();
+      showMsg('Daily Bonus +25 Points!');
+    }
+
+    function switchTab(tab) {
+      const gamesSec = document.getElementById('gamesSection');
+      const profileSec = document.getElementById('profileSection');
+      const tabGames = document.getElementById('tabGamesBtn');
+      const tabProfile = document.getElementById('tabProfileBtn');
+
+      if (tab === 'games') {
+        gamesSec.classList.remove('hidden');
+        profileSec.classList.add('hidden');
+        tabGames.classList.add('active');
+        tabProfile.classList.remove('active');
+      } else {
+        gamesSec.classList.add('hidden');
+        profileSec.classList.remove('hidden');
+        tabGames.classList.remove('active');
+        tabProfile.classList.add('active');
+      }
+    }
+
+    function playLuckyBox() {
+      const win = Math.floor(Math.random() * 20) + 1;
+      document.getElementById('luckyResult').textContent = '+' + win + ' 🎉';
+      points += win;
+      saveData();
+      updateUI();
+      showMsg('Lucky Box: You won +' + win + ' points!');
+    }
+
+    function handleTapGame() {
+      const btn = document.getElementById('tapBtn');
+      if (!tapRunning) {
+        tapRunning = true;
+        tapTimeLeft = 10;
+        tapCurrentScore = 0;
+        document.getElementById('tapTimer').textContent = tapTimeLeft;
+        document.getElementById('tapScore').textContent = tapCurrentScore;
+        btn.textContent = 'TAP FAST! (+1)';
+
+        tapInterval = setInterval(() => {
+          tapTimeLeft -= 1;
+          document.getElementById('tapTimer').textContent = tapTimeLeft;
+          if (tapTimeLeft <= 0) {
+            clearInterval(tapInterval);
+            tapRunning = false;
+            points += tapCurrentScore;
+            saveData();
+            updateUI();
+            btn.textContent = 'Start Tap Game';
+            showMsg('Tap Game over! +' + tapCurrentScore + ' points added!');
+          }
+        }, 1000);
+      } else {
+        tapCurrentScore += 1;
+        document.getElementById('tapScore').textContent = tapCurrentScore;
+      }
+    }
+
+    updateUI();
   </script>
 </body>
 </html>
