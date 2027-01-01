@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My First App</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 400px; margin: 50px auto; padding: 20px; }
+    input, button { width: 100%; padding: 12px; margin-top: 10px; box-sizing: border-box; font-size: 16px; }
+    .hidden { display: none; }
+    .box { border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- Screen 1: Login -->
+  <div id="loginScreen" class="box">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="email" placeholder="Username or Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit">Log In</button>
+    </form>
+  </div>
+
+  <!-- Screen 2: Home -->
+  <div id="homeScreen" class="box hidden">
+    <h2 id="welcomeText">Welcome</h2>
+    <p>Earned Count: <strong id="earnCount">0</strong></p>
+    <button id="earnBtn" type="button">Earn (Test Ad)</button>
+    <button id="signOutBtn" type="button">Sign Out</button>
+  </div>
+
+  <script>
+    const loginScreen = document.getElementById("loginScreen");
+    const homeScreen = document.getElementById("homeScreen");
+    const loginForm = document.getElementById("loginForm");
+    const welcomeText = document.getElementById("welcomeText");
+    const earnCountEl = document.getElementById("earnCount");
+    const earnBtn = document.getElementById("earnBtn");
+    const signOutBtn = document.getElementById("signOutBtn");
+
+    function showHome(user) {
+      loginScreen.classList.add("hidden");
+      homeScreen.classList.remove("hidden");
+      welcomeText.textContent = "Welcome, " + user;
+      earnCountEl.textContent = localStorage.getItem("demoEarn") || "0";
+    }
+
+    function showLogin() {
+      homeScreen.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+    }
+
+    const savedUser = localStorage.getItem("demoUser");
+    if (savedUser) {
+      showHome(savedUser);
+    }
+
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      localStorage.setItem("demoUser", email);
+      if (!localStorage.getItem("demoEarn")) {
+        localStorage.setItem("demoEarn", "0");
+      }
+      showHome(email);
+    });
+
+    earnBtn.addEventListener("click", function () {
+      if (window.AndroidBridge && typeof window.AndroidBridge.showAd === "function") {
+        window.AndroidBridge.showAd();
+      } else {
+        alert("Test Ad Shown! (Mobile wrapper will hook showAd here)");
+      }
+      const nextCount = Number(localStorage.getItem("demoEarn") || "0") + 1;
+      localStorage.setItem("demoEarn", String(nextCount));
+      earnCountEl.textContent = String(nextCount);
+    });
+
+    signOutBtn.addEventListener("click", function () {
+      localStorage.removeItem("demoUser");
+      showLogin();
+    });
+  </script>
+</body>
+</html>
