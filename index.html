@@ -3,282 +3,264 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MyFirstApp • A.R. Rocky</title>
+  <title>A.R. Rocky Arcade • 50 Games Hub</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    :root {
+      --bg: #070b14;
+      --panel: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.22);
+      --accent: #38bdf8;
+      --accent2: #8b5cf6;
+      --gold: #fbbf24;
+      --ok: #10b981;
+      --txt: #f8fafc;
+      --muted: #94a3b8;
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 
     body {
       min-height: 100vh;
-      color: #f9fafb;
-      background: #0f172a;
+      background: var(--bg);
+      color: var(--txt);
       overflow-x: hidden;
-      padding-bottom: 92px;
+      padding-bottom: 96px;
     }
 
     .bg-blur {
       position: fixed;
       inset: 0;
       background: url('https://i.ibb.co.com/Cp0v6XrL/Gemini-Generated-Image-aaa091bb7d085506.jpg') center/cover no-repeat;
-      filter: blur(16px) brightness(0.42);
-      transform: scale(1.1);
+      filter: blur(20px) saturate(1.25) brightness(0.38);
+      transform: scale(1.12);
       z-index: -2;
       pointer-events: none;
     }
 
-    .bg-overlay {
+    .bg-grad {
       position: fixed;
       inset: 0;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.9));
+      background: radial-gradient(circle at top right, rgba(139,92,246,0.22), transparent 45%),
+                  linear-gradient(180deg, rgba(7,11,20,0.55), rgba(7,11,20,0.94));
       z-index: -1;
       pointer-events: none;
     }
 
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 14px;
-    }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 14px; }
 
-    .hero {
+    /* Top Creator Spotlight */
+    .spotlight {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      gap: 13px;
+      padding: 15px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(139,92,246,0.16));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.45);
       margin-bottom: 14px;
     }
 
-    .hero img {
-      width: 58px;
-      height: 58px;
+    .avatar-ring {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #38bdf8, #fbbf24, #a855f7);
+      flex-shrink: 0;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      border: 2.5px solid #38bdf8;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+      display: block;
     }
 
-    .hero-info h1 {
-      font-size: 18px;
-      font-weight: 700;
-      color: #ffffff;
+    .badge-pro {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      color: #fff;
+      margin-bottom: 4px;
     }
 
-    .hero-info p {
+    .spotlight h1 { font-size: 18px; font-weight: 800; }
+    .spotlight p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+
+    /* Bottom/Top Pages Nav */
+    .nav-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      padding: 10px 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
       font-size: 12px;
-      color: #cbd5e1;
-      margin-top: 2px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      color: #fff;
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(14,165,233,0.45), rgba(139,92,246,0.45));
     }
 
     .card {
-      background: rgba(15, 23, 42, 0.74);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
-      padding: 16px;
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 15px;
       margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.32);
     }
 
-    .card h2 {
-      font-size: 16px;
-      margin-bottom: 10px;
-      color: #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    input[type="text"], input[type="number"] {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      font-size: 15px;
-      outline: none;
-      margin-bottom: 10px;
+    .stat {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
     }
 
-    input::placeholder {
-      color: #94a3b8;
-    }
+    .stat .k { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+    .stat .v { font-size: 20px; font-weight: 800; color: var(--accent); margin-top: 2px; }
 
     .btn {
       width: 100%;
       padding: 11px 14px;
       border: none;
-      border-radius: 12px;
+      border-radius: 13px;
       font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.2s ease;
-      margin-top: 6px;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff;
-    }
-
-    .btn-success {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff;
-    }
-
-    .btn-warning {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #fff;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.2);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .stat-box {
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .stat-box .label {
-      font-size: 11px;
-      color: #94a3b8;
-      text-transform: uppercase;
-    }
-
-    .stat-box .value {
-      font-size: 24px;
-      font-weight: 800;
-      color: #38bdf8;
-      margin-top: 4px;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .tab-btn {
-      padding: 10px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(255, 255, 255, 0.07);
-      color: #cbd5e1;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: #0ea5e9;
-      color: #fff;
-      border-color: #38bdf8;
-    }
-
-    .game-picker {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .picker-btn {
-      padding: 8px 6px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(255, 255, 255, 0.06);
-      color: #e2e8f0;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .picker-btn.active {
-      background: #10b981;
-      color: #fff;
-      border-color: #34d399;
-    }
-
-    .game-box {
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06);
-      text-align: center;
-    }
-
-    /* Tic-Tac-Toe */
-    .ttt-board {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      max-width: 240px;
-      margin: 10px auto;
-    }
-
-    .ttt-cell {
-      height: 70px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(15, 23, 42, 0.7);
-      color: #fff;
-      font-size: 28px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    /* Memory Cards */
-    .mem-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 10px 0;
-    }
-
-    .mem-card {
-      height: 62px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(37, 99, 235, 0.35);
-      color: #fff;
-      font-size: 24px;
       font-weight: 700;
       cursor: pointer;
+      margin-top: 6px;
+      transition: transform 0.1s ease;
     }
 
-    .mem-card.matched {
-      background: rgba(16, 185, 129, 0.45);
-      border-color: #34d399;
+    .btn:active { transform: scale(0.97); }
+    .btn-blue { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; }
+    .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.09); color: #e2e8f0; border: 1px solid var(--border); }
+
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 8px;
     }
 
-    .hidden {
-      display: none !important;
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active { background: var(--accent); color: #070b14; border-color: var(--accent); }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .g-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .g-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .g-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--gold); font-weight: 700; }
+    .g-title { font-size: 14px; font-weight: 700; color: #fff; }
+    .g-cat { font-size: 11px; color: var(--muted); }
+    .g-play { font-size: 12px; font-weight: 700; color: var(--accent); }
+
+    /* Arena Page */
+    .arena-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .arena-stage {
+      background: rgba(2,6,23,0.72);
+      border: 1px solid rgba(56,189,248,0.3);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      min-height: 230px;
+    }
+
+    .ttt-board { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; max-width: 240px; margin: 12px auto; }
+    .ttt-cell { height: 70px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.08); color: #fff; font-size: 28px; font-weight: 800; cursor: pointer; }
+
+    .mem-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin: 12px 0; }
+    .mem-card { height: 60px; border-radius: 12px; border: 1px solid var(--border); background: rgba(37,99,235,0.35); color: #fff; font-size: 22px; font-weight: 700; cursor: pointer; }
+    .mem-card.matched { background: rgba(16,185,129,0.45); border-color: #34d399; }
+
+    .opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(16,185,129,0.95);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 200;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
     }
 
     .creator-footer {
@@ -287,113 +269,524 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 28px);
-      max-width: 452px;
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      max-width: 492px;
+      background: rgba(7,11,20,0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56,189,248,0.4);
       border-radius: 999px;
       padding: 8px 14px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-      z-index: 99;
+      z-index: 120;
     }
 
-    .creator-footer img {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid #38bdf8;
-    }
-
-    .creator-footer span {
-      font-size: 13px;
-      font-weight: 600;
-      color: #f8fafc;
-    }
-
-    .toast-msg {
-      margin-top: 8px;
-      font-size: 13px;
-      color: #a7f3d0;
-      text-align: center;
-      min-height: 18px;
-    }
+    .creator-left { display: flex; align-items: center; gap: 10px; }
+    .creator-footer img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+    .creator-footer strong { font-size: 13px; display: block; }
+    .creator-footer small { font-size: 11px; color: var(--gold); }
   </style>
 </head>
 <body>
-
   <div class="bg-blur"></div>
-  <div class="bg-overlay"></div>
+  <div class="bg-grad"></div>
+  <div id="toast" class="toast hidden"></div>
 
-  <div class="container">
-    <header class="hero">
-      <img src="https://i.ibb.co.com/Cp0v6XrL/Gemini-Generated-Image-aaa091bb7d085506.jpg" alt="A.R. Rocky" />
-      <div class="hero-info">
-        <h1>MyFirstApp Pro</h1>
-        <p>By A.R. Rocky • Arcade & Rewards</p>
+  <div class="wrap">
+    <!-- Creator Spotlight Header -->
+    <header class="spotlight">
+      <div class="avatar-ring">
+        <img src="https://i.ibb.co.com/Cp0v6XrL/Gemini-Generated-Image-aaa091bb7d085506.jpg" alt="A.R. Rocky" />
+      </div>
+      <div style="flex:1;">
+        <span class="badge-pro">VERIFIED CREATOR • A.R. ROCKY</span>
+        <h1>Rocky Arcade 50</h1>
+        <p id="subTagline">Multi-Page Hub • 50 Interactive Games</p>
       </div>
     </header>
 
-    <div id="loginView" class="card">
-      <h2>Welcome! Login to Start</h2>
-      <input type="text" id="usernameInput" placeholder="Enter your name..." />
-      <button class="btn btn-primary" onclick="loginUser()">Continue</button>
-    </div>
+    <!-- Multi-Page Navigation -->
+    <nav class="nav-pills">
+      <button class="pill active" id="navHome" onclick="openPage('home')">Home</button>
+      <button class="pill" id="navGames" onclick="openPage('games')">50 Games</button>
+      <button class="pill" id="navArena" onclick="openPage('arena')">Arena</button>
+      <button class="pill" id="navCreator" onclick="openPage('creator')">Creator</button>
+    </nav>
 
-    <div id="appView" class="hidden">
-      <div class="card">
-        <h2>
-          <span id="welcomeText">Welcome, User</span>
-          <span style="font-size:12px;color:#38bdf8;">PRO</span>
-        </h2>
+    <!-- PAGE 1: HOME -->
+    <section id="pageHome">
+      <div id="loginCard" class="card">
+        <h2 style="font-size:16px;margin-bottom:8px;">Enter Player Name</h2>
+        <input type="text" id="nameInput" placeholder="Your name..." />
+        <button class="btn btn-blue" onclick="saveName()">Start Playing</button>
+      </div>
+
+      <div id="dashCard" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div>
+            <div style="font-size:12px;color:var(--muted);">Player Rank: <span id="rankLabel" style="color:var(--gold);font-weight:700;">Rookie</span></div>
+            <h2 id="playerTitle" style="font-size:19px;font-weight:800;">Welcome</h2>
+          </div>
+          <button class="chip" onclick="toggleSound()" id="soundBtn">🔊 Sound ON</button>
+        </div>
 
         <div class="stats">
-          <div class="stat-box">
-            <div class="label">Earned Points</div>
-            <div class="value" id="pointsDisplay">0</div>
-          </div>
-          <div class="stat-box">
-            <div class="label">Ads Watched</div>
-            <div class="value" id="adsDisplay">0</div>
-          </div>
+          <div class="stat"><div class="k">Points</div><div class="v" id="ptsVal">0</div></div>
+          <div class="stat"><div class="k">Wins</div><div class="v" id="winsVal">0</div></div>
+          <div class="stat"><div class="k">Ads</div><div class="v" id="adsVal">0</div></div>
         </div>
 
-        <button class="btn btn-success" onclick="watchAdEarn()">Earn (Watch Ad +10)</button>
-        <button class="btn btn-warning" id="dailyBonusBtn" onclick="claimDailyBonus()">Claim Daily Bonus (+25)</button>
-        <div class="toast-msg" id="statusMsg"></div>
+        <button class="btn btn-green" onclick="triggerAdReward()">Watch Ad & Earn (+15)</button>
+        <button class="btn btn-gold" id="dailyBtn" onclick="claimDaily()">Claim Daily Bonus (+30)</button>
+        <button class="btn btn-blue" onclick="openPage('games')">Browse All 50 Games →</button>
       </div>
 
-      <div class="tabs">
-        <button class="tab-btn active" id="tabGamesBtn" onclick="switchTab('games')">Arcade Games</button>
-        <button class="tab-btn" id="tabProfileBtn" onclick="switchTab('profile')">Account</button>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:8px;">Featured Picks by A.R. Rocky</h3>
+        <div class="games-grid" id="featuredGrid"></div>
       </div>
+    </section>
 
-      <div id="gamesSection" class="card">
-        <h2>🎮 Play & Win Points</h2>
-
-        <div class="game-picker">
-          <button class="picker-btn active" id="pickTTT" onclick="selectGame('ttt')">Tic-Tac-Toe</button>
-          <button class="picker-btn" id="pickGuess" onclick="selectGame('guess')">Number Guess</button>
-          <button class="picker-btn" id="pickMem" onclick="selectGame('mem')">Memory Match</button>
+    <!-- PAGE 2: 50 GAMES DIRECTORY -->
+    <section id="pageGames" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h2 style="font-size:16px;">All 50 Games</h2>
+          <span style="font-size:12px;color:var(--accent);font-weight:700;" id="gameCountLabel">50 Ready</span>
         </div>
+        <input type="text" id="searchGame" placeholder="Search game #1–50..." oninput="renderGamesList()" />
+        <div class="filter-row" id="catChips"></div>
+        <div class="games-grid" id="allGamesGrid"></div>
+      </div>
+    </section>
 
-        <!-- Game 1: Tic-Tac-Toe -->
-        <div id="gameTTT" class="game-box">
-          <div style="font-weight:600;color:#e2e8f0;">Tic-Tac-Toe (You = X, AI = O)</div>
-          <div id="tttStatus" style="font-size:13px;color:#38bdf8;margin-top:4px;">Your turn! Win = +15 pts</div>
-          <div class="ttt-board" id="tttBoard"></div>
-          <button class="btn btn-primary" onclick="initTTT()">Restart Match</button>
+    <!-- PAGE 3: DEDICATED GAME ARENA PAGE -->
+    <section id="pageArena" class="hidden">
+      <div class="card">
+        <div class="arena-head">
+          <button class="chip" onclick="openPage('games')">← All 50 Games</button>
+          <span style="font-size:12px;color:var(--gold);font-weight:700;" id="arenaRewardTag">+15 pts</span>
         </div>
+        <h2 id="arenaTitle" style="font-size:19px;font-weight:800;margin-bottom:4px;">Select a Game</h2>
+        <p id="arenaDesc" style="font-size:12px;color:var(--muted);margin-bottom:12px;">Pick any game from the 50 Games page.</p>
+        <div class="arena-stage" id="arenaStage"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+          <button class="btn btn-ghost" onclick="restartCurrentGame()">Restart Game</button>
+          <button class="btn btn-blue" onclick="playNextGame()">Next Game →</button>
+        </div>
+      </div>
+    </section>
 
-        <!-- Game 2: Number Guess -->
-        <div id="gameGuess" class="game-box hidden">
-          <div style="font-weight:600;color:#e2e8f0;">Guess the Number (1 – 20)</div>
-          <div id="guessHint" style="font-size:13px;color:#fbbf24;margin:6px 0;">Win = +20 pts</div>
-          <input type="number" id="guessInput" min="1" max="20" placeholder="Enter 1 to 20..." />
+    <!-- PAGE 4: CREATOR SPOTLIGHT -->
+    <section id="pageCreator" class="hidden">
+      <div class="card" style="text-align:center;">
+        <div class="avatar-ring" style="width:96px;height:96px;margin:0 auto 12px;">
+          <img src="https://i.ibb.co.com/Cp0v6XrL/Gemini-Generated-Image-aaa091bb7d085506.jpg" alt="A.R. Rocky" />
+        </div>
+        <span class="badge-pro">FOUNDER & DEVELOPER</span>
+        <h2 style="font-size:22px;margin-top:4px;">A.R. Rocky</h2>
+        <p style="font-size:13px;color:var(--muted);margin:8px 0 14px;">
+          Crafted this multi-page arcade experience with 50 playable mini-games, local progress saving, and Start.io bridge support.
+        </p>
+        <div class="stats">
+          <div class="stat"><div class="k">Games</div><div class="v">50</div></div>
+          <div class="stat"><div class="k">Pages</div><div class="v">4</div></div>
+          <div class="stat"><div class="k">App ID</div><div class="v" style="font-size:14px;line-height:28px;">200565699</div></div>
+        </div>
+        <button class="btn btn-ghost" onclick="logoutName()">Change Player Name</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Fixed Bottom Creator Bar -->
+  <footer class="creator-footer" onclick="openPage('creator')">
+    <div class="creator-left">
+      <img src="https://i.ibb.co.com/Cp0v6XrL/Gemini-Generated-Image-aaa091bb7d085506.jpg" alt="A.R. Rocky" />
+      <div>
+        <strong>Creator: A.R. Rocky</strong>
+        <small>Tap for Creator Spotlight</small>
+      </div>
+    </div>
+    <span style="font-size:12px;color:var(--accent);font-weight:700;">50 GAMES</span>
+  </footer>
+
+  <script>
+    const CATEGORIES = ['All', 'Classic', 'Math', 'Reflex', 'Logic', 'Trivia'];
+    const CLASSIC_GAMES = [
+      { id: 1, name: 'Tic-Tac-Toe AI', cat: 'Classic', reward: 15, type: 'ttt' },
+      { id: 2, name: 'Memory Cards', cat: 'Logic', reward: 20, type: 'mem' },
+      { id: 3, name: 'Reaction Sprint', cat: 'Reflex', reward: 15, type: 'react' },
+      { id: 4, name: 'Rock Paper Scissors', cat: 'Classic', reward: 15, type: 'rps' },
+      { id: 5, name: 'Lucky Vault 1-20', cat: 'Classic', reward: 20, type: 'guess' }
+    ];
+
+    const EXTRA_NAMES = [
+      ['Neon Sum', 'Math'], ['Turbo Tap', 'Reflex'], ['True or False', 'Trivia'], ['Odd One Out', 'Logic'], ['Coin Flip Pro', 'Classic'],
+      ['Multiply Rush', 'Math'], ['Color Reflex', 'Reflex'], ['Capital Quiz', 'Trivia'], ['Sequence Lock', 'Logic'], ['Dice Duel', 'Classic'],
+      ['Minus Master', 'Math'], ['Combo Clicker', 'Reflex'], ['Tech Trivia', 'Trivia'], ['Mirror Pair', 'Logic'], ['High or Low', 'Classic'],
+      ['Square Root', 'Math'], ['Stop at 5.0s', 'Reflex'], ['Science Spark', 'Trivia'], ['Pattern Code', 'Logic'], ['Lucky Wheel', 'Classic'],
+      ['Fraction Blitz', 'Math'], ['Target Lock', 'Reflex'], ['Space Facts', 'Trivia'], ['Cipher Guess', 'Logic'], ['Card Draw', 'Classic'],
+      ['Percent Pro', 'Math'], ['Speed Burst', 'Reflex'], ['World Quiz', 'Trivia'], ['Grid Logic', 'Logic'], ['Slot Spin', 'Classic'],
+      ['Power Calc', 'Math'], ['Double Tap', 'Reflex'], ['Movie Trivia', 'Trivia'], ['Number Chain', 'Logic'], ['Mystery Box', 'Classic'],
+      ['Equation Hunt', 'Math'], ['Flash Tap', 'Reflex'], ['History Hit', 'Trivia'], ['Code Breaker', 'Logic'], ['Arena Raffle', 'Classic'],
+      ['Mental Sprint', 'Math'], ['Zero Lag', 'Reflex'], ['Sports Quiz', 'Trivia'], ['Logic Gate', 'Logic'], ['Grand Jackpot', 'Classic']
+    ];
+
+    const GAMES = [
+      ...CLASSIC_GAMES,
+      ...EXTRA_NAMES.map(([name, cat], idx) => ({
+        id: idx + 6,
+        name: `${name} #${idx + 6}`,
+        cat,
+        reward: 10 + ((idx % 4) * 5),
+        type: cat === 'Math' ? 'math' : (cat === 'Reflex' ? 'tap10' : (cat === 'Trivia' ? 'trivia' : (cat === 'Logic' ? 'cipher' : 'lucky')))
+      }))
+    ];
+
+    let state = {
+      name: localStorage.getItem('arr_name') || '',
+      points: parseInt(localStorage.getItem('arr_pts') || '0', 10),
+      wins: parseInt(localStorage.getItem('arr_wins') || '0', 10),
+      ads: parseInt(localStorage.getItem('arr_ads') || '0', 10),
+      daily: localStorage.getItem('arr_daily') || '',
+      sound: localStorage.getItem('arr_sound') !== 'off'
+    };
+
+    let activeCat = 'All';
+    let currentGame = GAMES[0];
+    let audioCtx = null;
+
+    function beep(freq = 620, dur = 0.09) {
+      if (!state.sound) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.value = 0.06;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function saveState() {
+      localStorage.setItem('arr_name', state.name);
+      localStorage.setItem('arr_pts', String(state.points));
+      localStorage.setItem('arr_wins', String(state.wins));
+      localStorage.setItem('arr_ads', String(state.ads));
+      localStorage.setItem('arr_daily', state.daily);
+      localStorage.setItem('arr_sound', state.sound ? 'on' : 'off');
+      renderHome();
+    }
+
+    function awardWin(pts, label) {
+      state.points += pts;
+      state.wins += 1;
+      beep(880, 0.14);
+      toast(`${label} +${pts} pts`);
+      saveState();
+    }
+
+    function rankName(pts) {
+      if (pts >= 500) return 'Legend';
+      if (pts >= 250) return 'Pro Master';
+      if (pts >= 100) return 'Challenger';
+      return 'Rookie';
+    }
+
+    function renderHome() {
+      const hasName = Boolean(state.name);
+      document.getElementById('loginCard').classList.toggle('hidden', hasName);
+      document.getElementById('dashCard').classList.toggle('hidden', !hasName);
+      document.getElementById('playerTitle').textContent = `Welcome, ${state.name}`;
+      document.getElementById('rankLabel').textContent = rankName(state.points);
+      document.getElementById('ptsVal').textContent = state.points;
+      document.getElementById('winsVal').textContent = state.wins;
+      document.getElementById('adsVal').textContent = state.ads;
+      document.getElementById('soundBtn').textContent = state.sound ? '🔊 Sound ON' : '🔇 Sound OFF';
+
+      const today = new Date().toDateString();
+      const dBtn = document.getElementById('dailyBtn');
+      dBtn.disabled = state.daily === today;
+      dBtn.textContent = state.daily === today ? 'Daily Bonus Claimed ✓' : 'Claim Daily Bonus (+30)';
+      dBtn.style.opacity = state.daily === today ? '0.6' : '1';
+    }
+
+    function saveName() {
+      const v = document.getElementById('nameInput').value.trim();
+      if (!v) return toast('Please enter a name');
+      state.name = v;
+      beep(660, 0.1);
+      saveState();
+    }
+
+    function logoutName() {
+      state.name = '';
+      saveState();
+      openPage('home');
+    }
+
+    function toggleSound() {
+      state.sound = !state.sound;
+      saveState();
+    }
+
+    function claimDaily() {
+      const today = new Date().toDateString();
+      if (state.daily === today) return;
+      state.daily = today;
+      awardWin(30, 'Daily Bonus!');
+    }
+
+    function triggerAdReward() {
+      state.ads += 1;
+      awardWin(15, 'Ad Reward!');
+      if (window.AndroidBridge && typeof window.AndroidBridge.showAd === 'function') {
+        window.AndroidBridge.showAd();
+      }
+    }
+
+    function openPage(page) {
+      ['home', 'games', 'arena', 'creator'].forEach(p => {
+        document.getElementById('page' + p[0].toUpperCase() + p.slice(1)).classList.toggle('hidden', p !== page);
+        document.getElementById('nav' + p[0].toUpperCase() + p.slice(1)).classList.toggle('active', p === page);
+      });
+      if (page === 'games') renderGamesList();
+    }
+
+    function gameCardHTML(g) {
+      return `
+        <div class="g-card" onclick="launchGame(${g.id})">
+          <div class="g-top"><span>#${g.id}</span><span>+${g.reward} pts</span></div>
+          <div class="g-title">${g.name}</div>
+          <div class="g-cat">${g.cat}</div>
+          <div class="g-play">Open Arena →</div>
+        </div>
+      `;
+    }
+
+    function renderChips() {
+      const el = document.getElementById('catChips');
+      el.innerHTML = CATEGORIES.map(c =>
+        `<button class="chip ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
+      ).join('');
+    }
+
+    function setCat(c) {
+      activeCat = c;
+      renderChips();
+      renderGamesList();
+    }
+
+    function renderGamesList() {
+      const q = (document.getElementById('searchGame').value || '').toLowerCase();
+      const list = GAMES.filter(g =>
+        (activeCat === 'All' || g.cat === activeCat) &&
+        (g.name.toLowerCase().includes(q) || String(g.id) === q)
+      );
+      document.getElementById('gameCountLabel').textContent = `${list.length} Games`;
+      document.getElementById('allGamesGrid').innerHTML = list.map(gameCardHTML).join('');
+    }
+
+    function launchGame(id) {
+      currentGame = GAMES.find(g => g.id === id) || GAMES[0];
+      beep(520, 0.08);
+      document.getElementById('arenaTitle').textContent = `#${currentGame.id} • ${currentGame.name}`;
+      document.getElementById('arenaDesc').textContent = `Category: ${currentGame.cat} • Reward: +${currentGame.reward} Points`;
+      document.getElementById('arenaRewardTag').textContent = `+${currentGame.reward} pts`;
+      openPage('arena');
+      mountGameEngine(currentGame);
+    }
+
+    function restartCurrentGame() { mountGameEngine(currentGame); }
+    function playNextGame() { launchGame((currentGame.id % GAMES.length) + 1); }
+
+    /* Arena Engines */
+    function mountGameEngine(g) {
+      const stage = document.getElementById('arenaStage');
+      if (g.type === 'ttt') return mountTTT(stage, g.reward);
+      if (g.type === 'mem') return mountMemory(stage, g.reward);
+      if (g.type === 'react') return mountReaction(stage, g.reward);
+      if (g.type === 'rps') return mountRPS(stage, g.reward);
+      if (g.type === 'guess') return mountGuess(stage, g.reward);
+      if (g.type === 'math') return mountMath(stage, g.reward);
+      if (g.type === 'tap10') return mountTap(stage, g.reward);
+      if (g.type === 'trivia') return mountTrivia(stage, g.reward);
+      if (g.type === 'cipher') return mountCipher(stage, g.reward);
+      return mountLucky(stage, g.reward);
+    }
+
+    function mountTTT(stage, reward) {
+      let b = Array(9).fill(''), done = false;
+      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      const check = () => {
+        for (const [a,c,d] of wins) if (b[a] && b[a]===b[c] && b[a]===b[d]) return b[a];
+        return b.includes('') ? null : 'draw';
+      };
+      const draw = (msg='') => {
+        stage.innerHTML = `<div style="color:var(--accent);font-weight:700;">${msg || 'Your turn (X)'}</div><div class="ttt-board"></div>`;
+        const grid = stage.querySelector('.ttt-board');
+        b.forEach((v, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'ttt-cell'; btn.textContent = v;
+          btn.onclick = () => {
+            if (done || b[i]) return;
+            b[i] = 'X';
+            let r = check();
+            if (!r) {
+              const empty = b.map((x, idx) => x===''?idx:-1).filter(x=>x>=0);
+              if (empty.length) b[empty[Math.floor(Math.random()*empty.length)]] = 'O';
+              r = check();
+            }
+            if (r === 'X') { done = true; awardWin(reward, 'Tic-Tac-Toe Win!'); draw('You Won!'); }
+            else if (r === 'O') { done = true; draw('AI Won!'); }
+            else if (r === 'draw') { done = true; draw('Draw!'); }
+            else draw();
+          };
+          grid.appendChild(btn);
+        });
+      };
+      draw();
+    }
+
+    function mountMemory(stage, reward) {
+      const icons = ['🔥','⚡','💎','🎯'];
+      const deck = [...icons, ...icons].sort(() => Math.random()-0.5).map((ic, i) => ({ i, ic, open:false, match:false }));
+      let picked = [], lock = false;
+      const draw = () => {
+        stage.innerHTML = `<div style="color:var(--ok);font-weight:700;">Match all 4 pairs</div><div class="mem-grid"></div>`;
+        const g = stage.querySelector('.mem-grid');
+        deck.forEach(c => {
+          const btn = document.createElement('button');
+          btn.className = 'mem-card' + (c.match ? ' matched' : '');
+          btn.textContent = (c.open || c.match) ? c.ic : '?';
+          btn.onclick = () => {
+            if (lock || c.open || c.match) return;
+            c.open = true; picked.push(c); draw();
+            if (picked.length === 2) {
+              lock = true;
+              const [a, b] = picked;
+              if (a.ic === b.ic) {
+                a.match = b.match = true; picked = []; lock = false; draw();
+                if (deck.every(x => x.match)) awardWin(reward, 'Memory Cleared!');
+              } else setTimeout(() => { a.open = b.open = false; picked = []; lock = false; draw(); }, 600);
+            }
+          };
+          g.appendChild(btn);
+        });
+      };
+      draw();
+    }
+
+    function mountReaction(stage, reward) {
+      let mode = 'wait', t0 = 0, timer;
+      stage.innerHTML = `<div id="rBox" style="padding:46px 14px;border-radius:14px;background:#7f1d1d;font-weight:800;cursor:pointer;">Wait for GREEN...</div>`;
+      const box = stage.querySelector('#rBox');
+      timer = setTimeout(() => { mode = 'go'; t0 = Date.now(); box.style.background = '#065f46'; box.textContent = 'TAP NOW!'; }, 1100 + Math.random()*1600);
+      box.onclick = () => {
+        clearTimeout(timer);
+        if (mode === 'go') { const ms = Date.now() - t0; awardWin(reward, `Reflex ${ms}ms!`); box.textContent = `Fast: ${ms}ms!`; }
+        else box.textContent = 'Too early! Tap Restart.';
+      };
+    }
+
+    function mountRPS(stage, reward) {
+      stage.innerHTML = `<div id="rpsOut" style="font-size:17px;font-weight:700;color:var(--gold);">Pick Rock, Paper, or Scissors</div>
+        <div class="opts-grid"><button class="btn btn-blue" id="r0">🪨 Rock</button><button class="btn btn-blue" id="r1">📄 Paper</button><button class="btn btn-blue" id="r2">✂️ Scissor</button></div>`;
+      const opts = ['rock','paper','scissors'];
+      opts.forEach((u, i) => stage.querySelector('#r'+i).onclick = () => {
+        const ai = opts[Math.floor(Math.random()*3)];
+        const out = stage.querySelector('#rpsOut');
+        if (u === ai) out.textContent = `Draw (${u})`;
+        else if ((u==='rock'&&ai==='scissors')||(u==='paper'&&ai==='rock')||(u==='scissors'&&ai==='paper')) {
+          out.textContent = `You beat ${ai}!`; awardWin(reward, 'RPS Victory!');
+        } else out.textContent = `AI picked ${ai}.`;
+      });
+    }
+
+    function mountGuess(stage, reward) {
+      const secret = Math.floor(Math.random()*20)+1;
+      stage.innerHTML = `<div style="font-size:16px;font-weight:700;">Guess 1 to 20</div><input type="number" id="gIn" style="margin-top:10px;" placeholder="1-20" /><button class="btn btn-green" id="gBtn">Submit</button><div id="gMsg" style="margin-top:8px;color:var(--gold);"></div>`;
+      stage.querySelector('#gBtn').onclick = () => {
+        const v = parseInt(stage.querySelector('#gIn').value, 10);
+        const m = stage.querySelector('#gMsg');
+        if (v === secret) { m.textContent = 'Exact hit!'; awardWin(reward, 'Lucky Guess!'); }
+        else m.textContent = v < secret ? 'Too low!' : 'Too high!';
+      };
+    }
+
+    function mountMath(stage, reward) {
+      const a = Math.floor(Math.random()*15)+3, b = Math.floor(Math.random()*12)+2, ans = a + b;
+      stage.innerHTML = `<div style="font-size:28px;font-weight:800;color:var(--accent);">${a} + ${b} = ?</div><input type="number" id="mIn" style="margin-top:12px;" /><button class="btn btn-green" id="mBtn">Check</button><div id="mMsg" style="margin-top:8px;"></div>`;
+      stage.querySelector('#mBtn').onclick = () => {
+        if (parseInt(stage.querySelector('#mIn').value, 10) === ans) awardWin(reward, 'Math Solved!');
+        else stage.querySelector('#mMsg').textContent = 'Try again!';
+      };
+    }
+
+    function mountTap(stage, reward) {
+      let n = 0, sec = 6, active = true;
+      stage.innerHTML = `<div style="font-size:15px;">Time: <b id="tSec">6</b>s • Taps: <b id="tCnt">0</b></div><button class="btn btn-gold" style="height:110px;font-size:22px;margin-top:14px;" id="tBtn">TAP FAST!</button>`;
+      const iv = setInterval(() => {
+        sec -= 1;
+        const sEl = stage.querySelector('#tSec');
+        if (!sEl) return clearInterval(iv);
+        sEl.textContent = sec;
+        if (sec <= 0) { clearInterval(iv); active = false; if (n >= 12) awardWin(reward, `${n} Taps!`); else stage.querySelector('#tBtn').textContent = `Scored ${n} (Need 12+)`; }
+      }, 1000);
+      stage.querySelector('#tBtn').onclick = () => { if (!active) return; n += 1; stage.querySelector('#tCnt').textContent = n; beep(500 + n*18, 0.04); };
+    }
+
+    function mountTrivia(stage, reward) {
+      const qs = [
+        ['Planet known as Red Planet?', 'Mars', ['Earth','Mars','Venus','Jupiter']],
+        ['Fastest land animal?', 'Cheetah', ['Lion','Cheetah','Horse','Wolf']],
+        ['HTML stands for?', 'HyperText Markup Language', ['High Text Machine','HyperText Markup Language','Home Tool Link','None']]
+      ];
+      const [q, ans, opts] = qs[Math.floor(Math.random()*qs.length)];
+      stage.innerHTML = `<div style="font-size:17px;font-weight:700;">${q}</div><div class="opts-grid">${opts.map(o=>`<button class="btn btn-ghost tOpt">${o}</button>`).join('')}</div><div id="trMsg" style="margin-top:10px;color:var(--ok);"></div>`;
+      stage.querySelectorAll('.tOpt').forEach(btn => btn.onclick = () => {
+        if (btn.textContent === ans) awardWin(reward, 'Trivia Correct!');
+        stage.querySelector('#trMsg').textContent = btn.textContent === ans ? 'Correct!' : `Answer: ${ans}`;
+      });
+    }
+
+    function mountCipher(stage, reward) {
+      const code = String(Math.floor(100 + Math.random()*899));
+      stage.innerHTML = `<div style="font-size:13px;color:var(--muted);">Memorize Code: <b style="color:var(--gold);font-size:18px;">${code}</b></div><input type="number" id="cIn" style="margin-top:12px;" placeholder="Enter 3-digit code" /><button class="btn btn-blue" id="cBtn">Unlock</button><div id="cMsg" style="margin-top:8px;"></div>`;
+      stage.querySelector('#cBtn').onclick = () => {
+        if (stage.querySelector('#cIn').value.trim() === code) awardWin(reward, 'Cipher Cracked!');
+        else stage.querySelector('#cMsg').textContent = 'Wrong code!';
+      };
+    }
+
+    function mountLucky(stage, reward) {
+      stage.innerHTML = `<div id="lIcon" style="font-size:52px;margin:12px 0;">🎁</div><button class="btn btn-gold" id="lBtn">Open Vault</button><div id="lMsg" style="margin-top:10px;color:var(--gold);"></div>`;
+      stage.querySelector('#lBtn').onclick = () => {
+        const hit = Math.random() > 0.35;
+        stage.querySelector('#lIcon').textContent = hit ? '💎' : '💨';
+        stage.querySelector('#lMsg').textContent = hit ? 'Jackpot!' : 'Empty vault, try again!';
+        if (hit) awardWin(reward, 'Vault Loot!');
+      };
+    }
+
+    document.getElementById('featuredGrid').innerHTML = GAMES.slice(0, 4).map(gameCardHTML).join('');
+    renderChips();
+    renderHome();
+  </script>
+</body>
+</html>ceholderceholder="Enter 1 to 20..." />
           <button class="btn btn-success" onclick="submitGuess()">Check Guess</button>
           <button class="btn btn-primary" onclick="resetGuess()">New Number</button>
         </div>
