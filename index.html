@@ -17,10 +17,9 @@
       color: #f9fafb;
       background: #0f172a;
       overflow-x: hidden;
-      padding-bottom: 90px;
+      padding-bottom: 92px;
     }
 
-    /* পেছনের ঝাপসা ছবি */
     .bg-blur {
       position: fixed;
       inset: 0;
@@ -34,7 +33,7 @@
     .bg-overlay {
       position: fixed;
       inset: 0;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.88));
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.9));
       z-index: -1;
       pointer-events: none;
     }
@@ -45,7 +44,6 @@
       padding: 14px;
     }
 
-    /* উপরের প্রফেশনাল হিরো ব্যানার */
     .hero {
       display: flex;
       align-items: center;
@@ -80,9 +78,8 @@
       margin-top: 2px;
     }
 
-    /* কার্ড ডিজাইন */
     .card {
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.74);
       backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 18px;
@@ -100,10 +97,9 @@
       justify-content: space-between;
     }
 
-    /* লগইন ইনপুট */
-    input[type="text"] {
+    input[type="text"], input[type="number"] {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(255, 255, 255, 0.1);
@@ -113,17 +109,16 @@
       margin-bottom: 10px;
     }
 
-    input[type="text"]::placeholder {
+    input::placeholder {
       color: #94a3b8;
     }
 
-    /* বাটন */
     .btn {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border: none;
       border-radius: 12px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.1s ease, opacity 0.2s ease;
@@ -137,13 +132,11 @@
     .btn-primary {
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: #fff;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
     }
 
     .btn-success {
       background: linear-gradient(135deg, #10b981, #059669);
       color: #fff;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
     }
 
     .btn-warning {
@@ -157,7 +150,6 @@
       border: 1px solid rgba(239, 68, 68, 0.4);
     }
 
-    /* স্ট্যাটাস গ্রিড */
     .stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -177,7 +169,6 @@
       font-size: 11px;
       color: #94a3b8;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
     }
 
     .stat-box .value {
@@ -187,7 +178,6 @@
       margin-top: 4px;
     }
 
-    /* নেভিগেশন ট্যাব */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -212,27 +202,85 @@
       border-color: #38bdf8;
     }
 
-    /* মিনি গেমস এরিয়া */
+    .game-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .picker-btn {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .picker-btn.active {
+      background: #10b981;
+      color: #fff;
+      border-color: #34d399;
+    }
+
     .game-box {
-      text-align: center;
       padding: 14px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.06);
-      margin-top: 8px;
+      text-align: center;
     }
 
-    .lucky-display {
-      font-size: 30px;
+    /* Tic-Tac-Toe */
+    .ttt-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 240px;
+      margin: 10px auto;
+    }
+
+    .ttt-cell {
+      height: 70px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.7);
+      color: #fff;
+      font-size: 28px;
       font-weight: 800;
-      color: #fbbf24;
+      cursor: pointer;
+    }
+
+    /* Memory Cards */
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
       margin: 10px 0;
+    }
+
+    .mem-card {
+      height: 62px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(37, 99, 235, 0.35);
+      color: #fff;
+      font-size: 24px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mem-card.matched {
+      background: rgba(16, 185, 129, 0.45);
+      border-color: #34d399;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* নিচে ফিক্সড ক্রিয়েটর ফুটার */
     .creator-footer {
       position: fixed;
       bottom: 12px;
@@ -265,7 +313,6 @@
       font-size: 13px;
       font-weight: 600;
       color: #f8fafc;
-      letter-spacing: 0.3px;
     }
 
     .toast-msg {
@@ -283,23 +330,20 @@
   <div class="bg-overlay"></div>
 
   <div class="container">
-    <!-- ফ্রন্ট হিরো ব্যানার -->
     <header class="hero">
       <img src="https://i.ibb.co.com/Cp0v6XrL/Gemini-Generated-Image-aaa091bb7d085506.jpg" alt="A.R. Rocky" />
       <div class="hero-info">
         <h1>MyFirstApp Pro</h1>
-        <p>By A.R. Rocky • Rewards & Mini Games</p>
+        <p>By A.R. Rocky • Arcade & Rewards</p>
       </div>
     </header>
 
-    <!-- লগইন স্ক্রিন -->
     <div id="loginView" class="card">
       <h2>Welcome! Login to Start</h2>
       <input type="text" id="usernameInput" placeholder="Enter your name..." />
       <button class="btn btn-primary" onclick="loginUser()">Continue</button>
     </div>
 
-    <!-- মূল অ্যাপ ড্যাশবোর্ড -->
     <div id="appView" class="hidden">
       <div class="card">
         <h2>
@@ -323,48 +367,59 @@
         <div class="toast-msg" id="statusMsg"></div>
       </div>
 
-      <!-- ট্যাব বাটন -->
       <div class="tabs">
-        <button class="tab-btn active" id="tabGamesBtn" onclick="switchTab('games')">Mini Games</button>
+        <button class="tab-btn active" id="tabGamesBtn" onclick="switchTab('games')">Arcade Games</button>
         <button class="tab-btn" id="tabProfileBtn" onclick="switchTab('profile')">Account</button>
       </div>
 
-      <!-- মিনি গেমস সেকশন -->
       <div id="gamesSection" class="card">
-        <h2>🎮 Mini Games Zone</h2>
+        <h2>🎮 Play & Win Points</h2>
 
-        <!-- গেম ১: লাকি বক্স -->
-        <div class="game-box">
-          <div style="font-weight:600;color:#e2e8f0;">Lucky Box (Win 1–20 Points)</div>
-          <div class="lucky-display" id="luckyResult">🎁</div>
-          <button class="btn btn-primary" onclick="playLuckyBox()">Open Lucky Box</button>
+        <div class="game-picker">
+          <button class="picker-btn active" id="pickTTT" onclick="selectGame('ttt')">Tic-Tac-Toe</button>
+          <button class="picker-btn" id="pickGuess" onclick="selectGame('guess')">Number Guess</button>
+          <button class="picker-btn" id="pickMem" onclick="selectGame('mem')">Memory Match</button>
         </div>
 
-        <!-- গেম ২: ১০ সেকেন্ড ট্যাপ চ্যালেঞ্জ -->
-        <div class="game-box" style="margin-top:12px;">
-          <div style="font-weight:600;color:#e2e8f0;">10s Tap Challenge</div>
-          <div style="font-size:13px;color:#94a3b8;margin-top:4px;">
-            Time: <span id="tapTimer">10</span>s | Score: <span id="tapScore">0</span>
-          </div>
-          <button class="btn btn-success" id="tapBtn" onclick="handleTapGame()">Start Tap Game</button>
+        <!-- Game 1: Tic-Tac-Toe -->
+        <div id="gameTTT" class="game-box">
+          <div style="font-weight:600;color:#e2e8f0;">Tic-Tac-Toe (You = X, AI = O)</div>
+          <div id="tttStatus" style="font-size:13px;color:#38bdf8;margin-top:4px;">Your turn! Win = +15 pts</div>
+          <div class="ttt-board" id="tttBoard"></div>
+          <button class="btn btn-primary" onclick="initTTT()">Restart Match</button>
+        </div>
+
+        <!-- Game 2: Number Guess -->
+        <div id="gameGuess" class="game-box hidden">
+          <div style="font-weight:600;color:#e2e8f0;">Guess the Number (1 – 20)</div>
+          <div id="guessHint" style="font-size:13px;color:#fbbf24;margin:6px 0;">Win = +20 pts</div>
+          <input type="number" id="guessInput" min="1" max="20" placeholder="Enter 1 to 20..." />
+          <button class="btn btn-success" onclick="submitGuess()">Check Guess</button>
+          <button class="btn btn-primary" onclick="resetGuess()">New Number</button>
+        </div>
+
+        <!-- Game 3: Memory Card Match -->
+        <div id="gameMem" class="game-box hidden">
+          <div style="font-weight:600;color:#e2e8f0;">Memory Card Match</div>
+          <div id="memStatus" style="font-size:13px;color:#34d399;margin-top:4px;">Match all 4 pairs = +25 pts</div>
+          <div class="mem-grid" id="memGrid"></div>
+          <button class="btn btn-primary" onclick="initMemory()">Shuffle Cards</button>
         </div>
       </div>
 
-      <!-- অ্যাকাউন্ট সেকশন -->
       <div id="profileSection" class="card hidden">
         <h2>👤 Your Profile</h2>
         <p style="font-size:14px;color:#cbd5e1;margin-bottom:10px;">
           Name: <strong id="profileName" style="color:#fff;">-</strong>
         </p>
         <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;">
-          All your points and game scores are saved automatically on this device.
+          All your points and game rewards are saved automatically on this device.
         </p>
         <button class="btn btn-danger" onclick="signOutUser()">Sign Out</button>
       </div>
     </div>
   </div>
 
-  <!-- নিচের Creator কার্ড -->
   <footer class="creator-footer">
     <img src="https://i.ibb.co.com/Cp0v6XrL/Gemini-Generated-Image-aaa091bb7d085506.jpg" alt="A.R. Rocky" />
     <span>Creator: A.R. Rocky</span>
@@ -376,10 +431,25 @@
     let adsCount = parseInt(localStorage.getItem('mfa_ads') || '0', 10);
     let lastBonusDate = localStorage.getItem('mfa_bonus_date') || '';
 
-    let tapRunning = false;
-    let tapTimeLeft = 10;
-    let tapCurrentScore = 0;
-    let tapInterval = null;
+    function saveData() {
+      localStorage.setItem('mfa_user', user);
+      localStorage.setItem('mfa_points', String(points));
+      localStorage.setItem('mfa_ads', String(adsCount));
+      localStorage.setItem('mfa_bonus_date', lastBonusDate);
+    }
+
+    function addPoints(amount, msg) {
+      points += amount;
+      saveData();
+      updateUI();
+      showMsg(msg);
+    }
+
+    function showMsg(text) {
+      const el = document.getElementById('statusMsg');
+      el.textContent = text;
+      setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 3000);
+    }
 
     function updateUI() {
       if (user) {
@@ -407,19 +477,6 @@
       }
     }
 
-    function saveData() {
-      localStorage.setItem('mfa_user', user);
-      localStorage.setItem('mfa_points', String(points));
-      localStorage.setItem('mfa_ads', String(adsCount));
-      localStorage.setItem('mfa_bonus_date', lastBonusDate);
-    }
-
-    function showMsg(text) {
-      const el = document.getElementById('statusMsg');
-      el.textContent = text;
-      setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 3000);
-    }
-
     function loginUser() {
       const name = document.getElementById('usernameInput').value.trim();
       if (!name) return alert('Please enter your name');
@@ -436,11 +493,7 @@
 
     function watchAdEarn() {
       adsCount += 1;
-      points += 10;
-      saveData();
-      updateUI();
-      showMsg('+10 Points added!');
-
+      addPoints(10, '+10 Points added!');
       if (window.AndroidBridge && typeof window.AndroidBridge.showAd === 'function') {
         window.AndroidBridge.showAd();
       }
@@ -450,70 +503,188 @@
       const today = new Date().toDateString();
       if (lastBonusDate === today) return;
       lastBonusDate = today;
-      points += 25;
-      saveData();
-      updateUI();
-      showMsg('Daily Bonus +25 Points!');
+      addPoints(25, 'Daily Bonus +25 Points!');
     }
 
     function switchTab(tab) {
-      const gamesSec = document.getElementById('gamesSection');
-      const profileSec = document.getElementById('profileSection');
-      const tabGames = document.getElementById('tabGamesBtn');
-      const tabProfile = document.getElementById('tabProfileBtn');
+      const isGames = tab === 'games';
+      document.getElementById('gamesSection').classList.toggle('hidden', !isGames);
+      document.getElementById('profileSection').classList.toggle('hidden', isGames);
+      document.getElementById('tabGamesBtn').classList.toggle('active', isGames);
+      document.getElementById('tabProfileBtn').classList.toggle('active', !isGames);
+    }
 
-      if (tab === 'games') {
-        gamesSec.classList.remove('hidden');
-        profileSec.classList.add('hidden');
-        tabGames.classList.add('active');
-        tabProfile.classList.remove('active');
+    function selectGame(name) {
+      document.getElementById('gameTTT').classList.toggle('hidden', name !== 'ttt');
+      document.getElementById('gameGuess').classList.toggle('hidden', name !== 'guess');
+      document.getElementById('gameMem').classList.toggle('hidden', name !== 'mem');
+
+      document.getElementById('pickTTT').classList.toggle('active', name === 'ttt');
+      document.getElementById('pickGuess').classList.toggle('active', name === 'guess');
+      document.getElementById('pickMem').classList.toggle('active', name === 'mem');
+    }
+
+    /* --- Tic-Tac-Toe --- */
+    let tttBoard = Array(9).fill('');
+    let tttOver = false;
+    const wins = [
+      [0,1,2],[3,4,5],[6,7,8],
+      [0,3,6],[1,4,7],[2,5,8],
+      [0,4,8],[2,4,6]
+    ];
+
+    function checkWinner(board) {
+      for (const [a,b,c] of wins) {
+        if (board[a] && board[a] === board[b] && board[a] === board[c]) return board[a];
+      }
+      return board.includes('') ? null : 'draw';
+    }
+
+    function initTTT() {
+      tttBoard = Array(9).fill('');
+      tttOver = false;
+      document.getElementById('tttStatus').textContent = 'Your turn! Win = +15 pts';
+      renderTTT();
+    }
+
+    function renderTTT() {
+      const el = document.getElementById('tttBoard');
+      el.innerHTML = '';
+      tttBoard.forEach((val, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'ttt-cell';
+        btn.textContent = val;
+        btn.style.color = val === 'X' ? '#38bdf8' : '#fbbf24';
+        btn.onclick = () => moveTTT(idx);
+        el.appendChild(btn);
+      });
+    }
+
+    function moveTTT(idx) {
+      if (tttOver || tttBoard[idx]) return;
+      tttBoard[idx] = 'X';
+      let res = checkWinner(tttBoard);
+      if (res) return finishTTT(res);
+
+      const empty = tttBoard.map((v, i) => v === '' ? i : -1).filter(i => i !== -1);
+      if (empty.length) {
+        const aiPick = empty[Math.floor(Math.random() * empty.length)];
+        tttBoard[aiPick] = 'O';
+      }
+      res = checkWinner(tttBoard);
+      if (res) return finishTTT(res);
+      renderTTT();
+    }
+
+    function finishTTT(res) {
+      tttOver = true;
+      renderTTT();
+      if (res === 'X') {
+        document.getElementById('tttStatus').textContent = 'You Won! +15 Points';
+        addPoints(15, 'Tic-Tac-Toe Win: +15 pts!');
+      } else if (res === 'O') {
+        document.getElementById('tttStatus').textContent = 'AI Won! Try again.';
       } else {
-        gamesSec.classList.add('hidden');
-        profileSec.classList.remove('hidden');
-        tabGames.classList.remove('active');
-        tabProfile.classList.add('active');
+        document.getElementById('tttStatus').textContent = 'Draw Match!';
       }
     }
 
-    function playLuckyBox() {
-      const win = Math.floor(Math.random() * 20) + 1;
-      document.getElementById('luckyResult').textContent = '+' + win + ' 🎉';
-      points += win;
-      saveData();
-      updateUI();
-      showMsg('Lucky Box: You won +' + win + ' points!');
+    /* --- Number Guess --- */
+    let secretNum = 1;
+    let tries = 0;
+
+    function resetGuess() {
+      secretNum = Math.floor(Math.random() * 20) + 1;
+      tries = 0;
+      document.getElementById('guessInput').value = '';
+      document.getElementById('guessHint').textContent = 'New number set! Win = +20 pts';
     }
 
-    function handleTapGame() {
-      const btn = document.getElementById('tapBtn');
-      if (!tapRunning) {
-        tapRunning = true;
-        tapTimeLeft = 10;
-        tapCurrentScore = 0;
-        document.getElementById('tapTimer').textContent = tapTimeLeft;
-        document.getElementById('tapScore').textContent = tapCurrentScore;
-        btn.textContent = 'TAP FAST! (+1)';
-
-        tapInterval = setInterval(() => {
-          tapTimeLeft -= 1;
-          document.getElementById('tapTimer').textContent = tapTimeLeft;
-          if (tapTimeLeft <= 0) {
-            clearInterval(tapInterval);
-            tapRunning = false;
-            points += tapCurrentScore;
-            saveData();
-            updateUI();
-            btn.textContent = 'Start Tap Game';
-            showMsg('Tap Game over! +' + tapCurrentScore + ' points added!');
-          }
-        }, 1000);
+    function submitGuess() {
+      const val = parseInt(document.getElementById('guessInput').value, 10);
+      if (!val || val < 1 || val > 20) {
+        document.getElementById('guessHint').textContent = 'Enter a number between 1 and 20.';
+        return;
+      }
+      tries += 1;
+      if (val === secretNum) {
+        document.getElementById('guessHint').textContent = `Correct in ${tries} tries! +20 pts`;
+        addPoints(20, 'Number Guess Win: +20 pts!');
+        secretNum = Math.floor(Math.random() * 20) + 1;
+        tries = 0;
+      } else if (val < secretNum) {
+        document.getElementById('guessHint').textContent = 'Too low! Try a higher number.';
       } else {
-        tapCurrentScore += 1;
-        document.getElementById('tapScore').textContent = tapCurrentScore;
+        document.getElementById('guessHint').textContent = 'Too high! Try a lower number.';
+      }
+    }
+
+    /* --- Memory Match --- */
+    const emojis = ['🔥','⚡','🎯','💎'];
+    let memCards = [];
+    let flipped = [];
+    let matchedCount = 0;
+    let memLock = false;
+
+    function initMemory() {
+      const deck = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+      memCards = deck.map((icon, id) => ({ id, icon, open: false, matched: false }));
+      flipped = [];
+      matchedCount = 0;
+      memLock = false;
+      document.getElementById('memStatus').textContent = 'Match all 4 pairs = +25 pts';
+      renderMemory();
+    }
+
+    function renderMemory() {
+      const grid = document.getElementById('memGrid');
+      grid.innerHTML = '';
+      memCards.forEach(card => {
+        const btn = document.createElement('button');
+        btn.className = 'mem-card' + (card.matched ? ' matched' : '');
+        btn.textContent = (card.open || card.matched) ? card.icon : '?';
+        btn.onclick = () => flipCard(card.id);
+        grid.appendChild(btn);
+      });
+    }
+
+    function flipCard(id) {
+      if (memLock) return;
+      const card = memCards.find(c => c.id === id);
+      if (!card || card.open || card.matched) return;
+
+      card.open = true;
+      flipped.push(card);
+      renderMemory();
+
+      if (flipped.length === 2) {
+        memLock = true;
+        const [a, b] = flipped;
+        if (a.icon === b.icon) {
+          a.matched = b.matched = true;
+          matchedCount += 1;
+          flipped = [];
+          memLock = false;
+          renderMemory();
+          if (matchedCount === emojis.length) {
+            document.getElementById('memStatus').textContent = 'All Matched! +25 Points';
+            addPoints(25, 'Memory Match Win: +25 pts!');
+          }
+        } else {
+          setTimeout(() => {
+            a.open = b.open = false;
+            flipped = [];
+            memLock = false;
+            renderMemory();
+          }, 650);
+        }
       }
     }
 
     updateUI();
+    initTTT();
+    resetGuess();
+    initMemory();
   </script>
 </body>
 </html>
