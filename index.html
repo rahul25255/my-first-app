@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>A.R. Rocky Arcade • 50 Games Hub</title>
+  <title>A.R. Rocky Arcade • 50 Popular Offline Games</title>
   <style>
     :root {
       --bg: #070b14;
-      --panel: rgba(15, 23, 42, 0.78);
+      --panel: rgba(15, 23, 42, 0.82);
       --border: rgba(148, 163, 184, 0.22);
       --accent: #38bdf8;
-      --accent2: #8b5cf6;
       --gold: #fbbf24;
       --ok: #10b981;
       --txt: #f8fafc;
@@ -31,7 +30,7 @@
       position: fixed;
       inset: 0;
       background: url('https://i.ibb.co.com/Cp0v6XrL/Gemini-Generated-Image-aaa091bb7d085506.jpg') center/cover no-repeat;
-      filter: blur(20px) saturate(1.25) brightness(0.38);
+      filter: blur(20px) saturate(1.2) brightness(0.36);
       transform: scale(1.12);
       z-index: -2;
       pointer-events: none;
@@ -40,17 +39,15 @@
     .bg-grad {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at top right, rgba(139,92,246,0.22), transparent 45%),
-                  linear-gradient(180deg, rgba(7,11,20,0.55), rgba(7,11,20,0.94));
+      background: radial-gradient(circle at top right, rgba(56,189,248,0.18), transparent 45%),
+                  linear-gradient(180deg, rgba(7,11,20,0.58), rgba(7,11,20,0.95));
       z-index: -1;
       pointer-events: none;
     }
 
     .wrap { max-width: 520px; margin: 0 auto; padding: 14px; }
 
-    /* Top Creator Spotlight */
     .spotlight {
-      position: relative;
       display: flex;
       align-items: center;
       gap: 13px;
@@ -64,7 +61,6 @@
     }
 
     .avatar-ring {
-      position: relative;
       width: 66px;
       height: 66px;
       border-radius: 50%;
@@ -73,13 +69,7 @@
       flex-shrink: 0;
     }
 
-    .avatar-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-    }
+    .avatar-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
 
     .badge-pro {
       display: inline-block;
@@ -96,14 +86,7 @@
     .spotlight h1 { font-size: 18px; font-weight: 800; }
     .spotlight p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
 
-    /* Bottom/Top Pages Nav */
-    .nav-pills {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
+    .nav-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
     .pill {
       padding: 10px 6px;
       border-radius: 14px;
@@ -114,7 +97,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-
     .pill.active {
       color: #fff;
       border-color: var(--accent);
@@ -131,21 +113,8 @@
       box-shadow: 0 10px 26px rgba(0,0,0,0.32);
     }
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .stat {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 14px;
-      padding: 10px 6px;
-      text-align: center;
-    }
-
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 10px 6px; text-align: center; }
     .stat .k { font-size: 10px; color: var(--muted); text-transform: uppercase; }
     .stat .v { font-size: 20px; font-weight: 800; color: var(--accent); margin-top: 2px; }
 
@@ -160,7 +129,6 @@
       margin-top: 6px;
       transition: transform 0.1s ease;
     }
-
     .btn:active { transform: scale(0.97); }
     .btn-blue { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; }
     .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
@@ -179,14 +147,7 @@
       margin-bottom: 8px;
     }
 
-    .filter-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-    }
-
+    .filter-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
     .chip {
       padding: 6px 11px;
       border-radius: 999px;
@@ -198,15 +159,9 @@
       white-space: nowrap;
       cursor: pointer;
     }
-
     .chip.active { background: var(--accent); color: #070b14; border-color: var(--accent); }
 
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-    }
-
+    .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     .g-card {
       background: rgba(255,255,255,0.05);
       border: 1px solid rgba(255,255,255,0.12);
@@ -215,27 +170,33 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
       cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.12s ease;
     }
-
-    .g-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .g-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--gold); font-weight: 700; }
+    .g-card:hover { border-color: var(--accent); }
+    .g-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--gold); font-weight: 700; }
     .g-title { font-size: 14px; font-weight: 700; color: #fff; }
     .g-cat { font-size: 11px; color: var(--muted); }
     .g-play { font-size: 12px; font-weight: 700; color: var(--accent); }
 
-    /* Arena Page */
     .arena-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .arena-stage {
-      background: rgba(2,6,23,0.72);
+      background: rgba(2,6,23,0.78);
       border: 1px solid rgba(56,189,248,0.3);
       border-radius: 18px;
       padding: 16px;
       text-align: center;
-      min-height: 230px;
+      min-height: 250px;
     }
+
+    .board-8 { display: grid; grid-template-columns: repeat(8, 1fr); max-width: 300px; margin: 10px auto; border: 2px solid #38bdf8; border-radius: 8px; overflow: hidden; }
+    .sq-8 { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; user-select: none; }
+    .sq-light { background: #e2e8f0; color: #0f172a; }
+    .sq-dark { background: #334155; color: #f8fafc; }
+    .sq-sel { outline: 2px solid #f59e0b; z-index: 2; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; max-width: 280px; margin: 10px auto; }
+    .tile-4 { height: 60px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; background: rgba(255,255,255,0.1); border: 1px solid var(--border); cursor: pointer; }
 
     .ttt-board { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; max-width: 240px; margin: 12px auto; }
     .ttt-cell { height: 70px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.08); color: #fff; font-size: 28px; font-weight: 800; cursor: pointer; }
@@ -245,7 +206,6 @@
     .mem-card.matched { background: rgba(16,185,129,0.45); border-color: #34d399; }
 
     .opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-
     .hidden { display: none !important; }
 
     .toast {
@@ -260,7 +220,6 @@
       font-size: 13px;
       font-weight: 700;
       z-index: 200;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
     }
 
     .creator-footer {
@@ -270,7 +229,7 @@
       transform: translateX(-50%);
       width: calc(100% - 28px);
       max-width: 492px;
-      background: rgba(7,11,20,0.92);
+      background: rgba(7,11,20,0.94);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(56,189,248,0.4);
       border-radius: 999px;
@@ -294,19 +253,17 @@
   <div id="toast" class="toast hidden"></div>
 
   <div class="wrap">
-    <!-- Creator Spotlight Header -->
     <header class="spotlight">
       <div class="avatar-ring">
         <img src="https://i.ibb.co.com/Cp0v6XrL/Gemini-Generated-Image-aaa091bb7d085506.jpg" alt="A.R. Rocky" />
       </div>
       <div style="flex:1;">
-        <span class="badge-pro">VERIFIED CREATOR • A.R. ROCKY</span>
+        <span class="badge-pro">CREATOR • A.R. ROCKY</span>
         <h1>Rocky Arcade 50</h1>
-        <p id="subTagline">Multi-Page Hub • 50 Interactive Games</p>
+        <p>Chess, Ludo, Cards, Board & Offline Classics</p>
       </div>
     </header>
 
-    <!-- Multi-Page Navigation -->
     <nav class="nav-pills">
       <button class="pill active" id="navHome" onclick="openPage('home')">Home</button>
       <button class="pill" id="navGames" onclick="openPage('games')">50 Games</button>
@@ -314,7 +271,6 @@
       <button class="pill" id="navCreator" onclick="openPage('creator')">Creator</button>
     </nav>
 
-    <!-- PAGE 1: HOME -->
     <section id="pageHome">
       <div id="loginCard" class="card">
         <h2 style="font-size:16px;margin-bottom:8px;">Enter Player Name</h2>
@@ -325,7 +281,7 @@
       <div id="dashCard" class="card hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <div>
-            <div style="font-size:12px;color:var(--muted);">Player Rank: <span id="rankLabel" style="color:var(--gold);font-weight:700;">Rookie</span></div>
+            <div style="font-size:12px;color:var(--muted);">Rank: <span id="rankLabel" style="color:var(--gold);font-weight:700;">Rookie</span></div>
             <h2 id="playerTitle" style="font-size:19px;font-weight:800;">Welcome</h2>
           </div>
           <button class="chip" onclick="toggleSound()" id="soundBtn">🔊 Sound ON</button>
@@ -339,59 +295,56 @@
 
         <button class="btn btn-green" onclick="triggerAdReward()">Watch Ad & Earn (+15)</button>
         <button class="btn btn-gold" id="dailyBtn" onclick="claimDaily()">Claim Daily Bonus (+30)</button>
-        <button class="btn btn-blue" onclick="openPage('games')">Browse All 50 Games →</button>
+        <button class="btn btn-blue" onclick="openPage('games')">Explore All 50 Popular Games →</button>
       </div>
 
       <div class="card">
-        <h3 style="font-size:15px;margin-bottom:8px;">Featured Picks by A.R. Rocky</h3>
+        <h3 style="font-size:15px;margin-bottom:8px;">Top Offline Classics</h3>
         <div class="games-grid" id="featuredGrid"></div>
       </div>
     </section>
 
-    <!-- PAGE 2: 50 GAMES DIRECTORY -->
     <section id="pageGames" class="hidden">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h2 style="font-size:16px;">All 50 Games</h2>
+          <h2 style="font-size:16px;">50 Popular Games</h2>
           <span style="font-size:12px;color:var(--accent);font-weight:700;" id="gameCountLabel">50 Ready</span>
         </div>
-        <input type="text" id="searchGame" placeholder="Search game #1–50..." oninput="renderGamesList()" />
+        <input type="text" id="searchGame" placeholder="Search Chess, Ludo, Card, Tash..." oninput="renderGamesList()" />
         <div class="filter-row" id="catChips"></div>
         <div class="games-grid" id="allGamesGrid"></div>
       </div>
     </section>
 
-    <!-- PAGE 3: DEDICATED GAME ARENA PAGE -->
     <section id="pageArena" class="hidden">
       <div class="card">
         <div class="arena-head">
           <button class="chip" onclick="openPage('games')">← All 50 Games</button>
-          <span style="font-size:12px;color:var(--gold);font-weight:700;" id="arenaRewardTag">+15 pts</span>
+          <span style="font-size:12px;color:var(--gold);font-weight:700;" id="arenaRewardTag">+20 pts</span>
         </div>
         <h2 id="arenaTitle" style="font-size:19px;font-weight:800;margin-bottom:4px;">Select a Game</h2>
-        <p id="arenaDesc" style="font-size:12px;color:var(--muted);margin-bottom:12px;">Pick any game from the 50 Games page.</p>
+        <p id="arenaDesc" style="font-size:12px;color:var(--muted);margin-bottom:12px;">Tap any game to start.</p>
         <div class="arena-stage" id="arenaStage"></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-          <button class="btn btn-ghost" onclick="restartCurrentGame()">Restart Game</button>
+          <button class="btn btn-ghost" onclick="restartCurrentGame()">Restart</button>
           <button class="btn btn-blue" onclick="playNextGame()">Next Game →</button>
         </div>
       </div>
     </section>
 
-    <!-- PAGE 4: CREATOR SPOTLIGHT -->
     <section id="pageCreator" class="hidden">
       <div class="card" style="text-align:center;">
         <div class="avatar-ring" style="width:96px;height:96px;margin:0 auto 12px;">
           <img src="https://i.ibb.co.com/Cp0v6XrL/Gemini-Generated-Image-aaa091bb7d085506.jpg" alt="A.R. Rocky" />
         </div>
-        <span class="badge-pro">FOUNDER & DEVELOPER</span>
+        <span class="badge-pro">FOUNDER & CREATOR</span>
         <h2 style="font-size:22px;margin-top:4px;">A.R. Rocky</h2>
         <p style="font-size:13px;color:var(--muted);margin:8px 0 14px;">
-          Crafted this multi-page arcade experience with 50 playable mini-games, local progress saving, and Start.io bridge support.
+          50 popular board, card, tash, puzzle, and arcade games in one app with Start.io bridge support.
         </p>
         <div class="stats">
           <div class="stat"><div class="k">Games</div><div class="v">50</div></div>
-          <div class="stat"><div class="k">Pages</div><div class="v">4</div></div>
+          <div class="stat"><div class="k">Modes</div><div class="v">Offline</div></div>
           <div class="stat"><div class="k">App ID</div><div class="v" style="font-size:14px;line-height:28px;">200565699</div></div>
         </div>
         <button class="btn btn-ghost" onclick="logoutName()">Change Player Name</button>
@@ -399,49 +352,78 @@
     </section>
   </div>
 
-  <!-- Fixed Bottom Creator Bar -->
   <footer class="creator-footer" onclick="openPage('creator')">
     <div class="creator-left">
       <img src="https://i.ibb.co.com/Cp0v6XrL/Gemini-Generated-Image-aaa091bb7d085506.jpg" alt="A.R. Rocky" />
       <div>
         <strong>Creator: A.R. Rocky</strong>
-        <small>Tap for Creator Spotlight</small>
+        <small>50 Offline Classics Hub</small>
       </div>
     </div>
     <span style="font-size:12px;color:var(--accent);font-weight:700;">50 GAMES</span>
   </footer>
 
   <script>
-    const CATEGORIES = ['All', 'Classic', 'Math', 'Reflex', 'Logic', 'Trivia'];
-    const CLASSIC_GAMES = [
-      { id: 1, name: 'Tic-Tac-Toe AI', cat: 'Classic', reward: 15, type: 'ttt' },
-      { id: 2, name: 'Memory Cards', cat: 'Logic', reward: 20, type: 'mem' },
-      { id: 3, name: 'Reaction Sprint', cat: 'Reflex', reward: 15, type: 'react' },
-      { id: 4, name: 'Rock Paper Scissors', cat: 'Classic', reward: 15, type: 'rps' },
-      { id: 5, name: 'Lucky Vault 1-20', cat: 'Classic', reward: 20, type: 'guess' }
-    ];
-
-    const EXTRA_NAMES = [
-      ['Neon Sum', 'Math'], ['Turbo Tap', 'Reflex'], ['True or False', 'Trivia'], ['Odd One Out', 'Logic'], ['Coin Flip Pro', 'Classic'],
-      ['Multiply Rush', 'Math'], ['Color Reflex', 'Reflex'], ['Capital Quiz', 'Trivia'], ['Sequence Lock', 'Logic'], ['Dice Duel', 'Classic'],
-      ['Minus Master', 'Math'], ['Combo Clicker', 'Reflex'], ['Tech Trivia', 'Trivia'], ['Mirror Pair', 'Logic'], ['High or Low', 'Classic'],
-      ['Square Root', 'Math'], ['Stop at 5.0s', 'Reflex'], ['Science Spark', 'Trivia'], ['Pattern Code', 'Logic'], ['Lucky Wheel', 'Classic'],
-      ['Fraction Blitz', 'Math'], ['Target Lock', 'Reflex'], ['Space Facts', 'Trivia'], ['Cipher Guess', 'Logic'], ['Card Draw', 'Classic'],
-      ['Percent Pro', 'Math'], ['Speed Burst', 'Reflex'], ['World Quiz', 'Trivia'], ['Grid Logic', 'Logic'], ['Slot Spin', 'Classic'],
-      ['Power Calc', 'Math'], ['Double Tap', 'Reflex'], ['Movie Trivia', 'Trivia'], ['Number Chain', 'Logic'], ['Mystery Box', 'Classic'],
-      ['Equation Hunt', 'Math'], ['Flash Tap', 'Reflex'], ['History Hit', 'Trivia'], ['Code Breaker', 'Logic'], ['Arena Raffle', 'Classic'],
-      ['Mental Sprint', 'Math'], ['Zero Lag', 'Reflex'], ['Sports Quiz', 'Trivia'], ['Logic Gate', 'Logic'], ['Grand Jackpot', 'Classic']
-    ];
+    const CATEGORIES = ['All', 'Board', 'Card & Tash', 'Puzzle', 'Arcade'];
 
     const GAMES = [
-      ...CLASSIC_GAMES,
-      ...EXTRA_NAMES.map(([name, cat], idx) => ({
-        id: idx + 6,
-        name: `${name} #${idx + 6}`,
-        cat,
-        reward: 10 + ((idx % 4) * 5),
-        type: cat === 'Math' ? 'math' : (cat === 'Reflex' ? 'tap10' : (cat === 'Trivia' ? 'trivia' : (cat === 'Logic' ? 'cipher' : 'lucky')))
-      }))
+      // Board Games (1-12)
+      { id: 1, name: 'Ludo Race', cat: 'Board', reward: 25, type: 'ludo' },
+      { id: 2, name: 'Chess Tactics', cat: 'Board', reward: 30, type: 'chess' },
+      { id: 3, name: 'Checkers (Draughts)', cat: 'Board', reward: 25, type: 'checkers' },
+      { id: 4, name: 'Snakes & Ladders', cat: 'Board', reward: 20, type: 'ludo' },
+      { id: 5, name: 'Carrom Strike', cat: 'Board', reward: 20, type: 'carrom' },
+      { id: 6, name: 'Connect 4', cat: 'Board', reward: 20, type: 'ttt' },
+      { id: 7, name: 'Tic-Tac-Toe AI', cat: 'Board', reward: 15, type: 'ttt' },
+      { id: 8, name: 'Reversi / Othello', cat: 'Board', reward: 25, type: 'checkers' },
+      { id: 9, name: 'Dominoes Classic', cat: 'Board', reward: 20, type: 'dice' },
+      { id: 10, name: 'Backgammon Roll', cat: 'Board', reward: 25, type: 'dice' },
+      { id: 11, name: 'Parchisi Royal', cat: 'Board', reward: 25, type: 'ludo' },
+      { id: 12, name: 'Nine Men Morris', cat: 'Board', reward: 20, type: 'ttt' },
+
+      // Card & Tash Games (13-26)
+      { id: 13, name: 'Blackjack 21', cat: 'Card & Tash', reward: 25, type: 'blackjack' },
+      { id: 14, name: 'Teen Patti (3 Card)', cat: 'Card & Tash', reward: 25, type: 'card' },
+      { id: 15, name: 'Poker Holdem', cat: 'Card & Tash', reward: 30, type: 'card' },
+      { id: 16, name: 'Solitaire Klondike', cat: 'Card & Tash', reward: 20, type: 'card' },
+      { id: 17, name: 'UNO Color Match', cat: 'Card & Tash', reward: 20, type: 'card' },
+      { id: 18, name: 'Rummy Classic', cat: 'Card & Tash', reward: 25, type: 'card' },
+      { id: 19, name: 'Callbreak Tash', cat: 'Card & Tash', reward: 25, type: 'card' },
+      { id: 20, name: '29 Card Trick', cat: 'Card & Tash', reward: 30, type: 'card' },
+      { id: 21, name: 'Spades Duel', cat: 'Card & Tash', reward: 20, type: 'card' },
+      { id: 22, name: 'Hearts Offline', cat: 'Card & Tash', reward: 20, type: 'card' },
+      { id: 23, name: 'War Card Battle', cat: 'Card & Tash', reward: 15, type: 'card' },
+      { id: 24, name: 'Baccarat VIP', cat: 'Card & Tash', reward: 25, type: 'blackjack' },
+      { id: 25, name: 'Bridge Master', cat: 'Card & Tash', reward: 25, type: 'card' },
+      { id: 26, name: 'Memory Card Flip', cat: 'Card & Tash', reward: 20, type: 'mem' },
+
+      // Puzzle Games (27-38)
+      { id: 27, name: '2048 Merge', cat: 'Puzzle', reward: 25, type: 'g2048' },
+      { id: 28, name: 'Minesweeper', cat: 'Puzzle', reward: 25, type: 'mines' },
+      { id: 29, name: 'Sudoku Mini', cat: 'Puzzle', reward: 20, type: 'math' },
+      { id: 30, name: '15 Slide Puzzle', cat: 'Puzzle', reward: 20, type: 'g2048' },
+      { id: 31, name: 'Hangman Word', cat: 'Puzzle', reward: 15, type: 'trivia' },
+      { id: 32, name: 'Wordle Guess', cat: 'Puzzle', reward: 20, type: 'guess' },
+      { id: 33, name: 'Math Cross', cat: 'Puzzle', reward: 15, type: 'math' },
+      { id: 34, name: 'Nonogram Grid', cat: 'Puzzle', reward: 20, type: 'mines' },
+      { id: 35, name: 'Block Blast', cat: 'Puzzle', reward: 20, type: 'g2048' },
+      { id: 36, name: 'Mastermind Code', cat: 'Puzzle', reward: 20, type: 'guess' },
+      { id: 37, name: 'Maze Escape', cat: 'Puzzle', reward: 20, type: 'chess' },
+      { id: 38, name: 'Tangram Match', cat: 'Puzzle', reward: 15, type: 'mem' },
+
+      // Arcade & Party Classics (39-50)
+      { id: 39, name: 'Rock Paper Scissors', cat: 'Arcade', reward: 15, type: 'rps' },
+      { id: 40, name: 'Reaction Sprint', cat: 'Arcade', reward: 15, type: 'react' },
+      { id: 41, name: 'Tap Frenzy 6s', cat: 'Arcade', reward: 15, type: 'tap' },
+      { id: 42, name: 'Simon Color Lock', cat: 'Arcade', reward: 20, type: 'mem' },
+      { id: 43, name: 'Coin Toss Duel', cat: 'Arcade', reward: 15, type: 'dice' },
+      { id: 44, name: 'Dice High-Low', cat: 'Arcade', reward: 20, type: 'dice' },
+      { id: 45, name: 'Penalty Shootout', cat: 'Arcade', reward: 20, type: 'rps' },
+      { id: 46, name: 'Darts Bullseye', cat: 'Arcade', reward: 20, type: 'react' },
+      { id: 47, name: 'Bowling Strike', cat: 'Arcade', reward: 20, type: 'dice' },
+      { id: 48, name: 'Trivia Master', cat: 'Arcade', reward: 20, type: 'trivia' },
+      { id: 49, name: 'Number Vault 1-20', cat: 'Arcade', reward: 20, type: 'guess' },
+      { id: 50, name: 'Golden Spin Wheel', cat: 'Arcade', reward: 25, type: 'dice' }
     ];
 
     let state = {
@@ -457,18 +439,16 @@
     let currentGame = GAMES[0];
     let audioCtx = null;
 
-    function beep(freq = 620, dur = 0.09) {
+    function beep(freq = 640, dur = 0.08) {
       if (!state.sound) return;
       try {
         audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.frequency.value = freq;
-        gain.gain.value = 0.06;
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + dur);
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.frequency.value = freq;
+        g.gain.value = 0.06;
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
       } catch (e) {}
     }
 
@@ -525,22 +505,13 @@
 
     function saveName() {
       const v = document.getElementById('nameInput').value.trim();
-      if (!v) return toast('Please enter a name');
+      if (!v) return toast('Enter your name');
       state.name = v;
-      beep(660, 0.1);
       saveState();
     }
 
-    function logoutName() {
-      state.name = '';
-      saveState();
-      openPage('home');
-    }
-
-    function toggleSound() {
-      state.sound = !state.sound;
-      saveState();
-    }
+    function logoutName() { state.name = ''; saveState(); openPage('home'); }
+    function toggleSound() { state.sound = !state.sound; saveState(); }
 
     function claimDaily() {
       const today = new Date().toDateString();
@@ -571,29 +542,24 @@
           <div class="g-top"><span>#${g.id}</span><span>+${g.reward} pts</span></div>
           <div class="g-title">${g.name}</div>
           <div class="g-cat">${g.cat}</div>
-          <div class="g-play">Open Arena →</div>
+          <div class="g-play">Play →</div>
         </div>
       `;
     }
 
     function renderChips() {
-      const el = document.getElementById('catChips');
-      el.innerHTML = CATEGORIES.map(c =>
+      document.getElementById('catChips').innerHTML = CATEGORIES.map(c =>
         `<button class="chip ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
       ).join('');
     }
 
-    function setCat(c) {
-      activeCat = c;
-      renderChips();
-      renderGamesList();
-    }
+    function setCat(c) { activeCat = c; renderChips(); renderGamesList(); }
 
     function renderGamesList() {
       const q = (document.getElementById('searchGame').value || '').toLowerCase();
       const list = GAMES.filter(g =>
         (activeCat === 'All' || g.cat === activeCat) &&
-        (g.name.toLowerCase().includes(q) || String(g.id) === q)
+        (g.name.toLowerCase().includes(q) || g.cat.toLowerCase().includes(q) || String(g.id) === q)
       );
       document.getElementById('gameCountLabel').textContent = `${list.length} Games`;
       document.getElementById('allGamesGrid').innerHTML = list.map(gameCardHTML).join('');
@@ -601,58 +567,168 @@
 
     function launchGame(id) {
       currentGame = GAMES.find(g => g.id === id) || GAMES[0];
-      beep(520, 0.08);
+      beep(540, 0.08);
       document.getElementById('arenaTitle').textContent = `#${currentGame.id} • ${currentGame.name}`;
-      document.getElementById('arenaDesc').textContent = `Category: ${currentGame.cat} • Reward: +${currentGame.reward} Points`;
+      document.getElementById('arenaDesc').textContent = `${currentGame.cat} • Reward: +${currentGame.reward} pts`;
       document.getElementById('arenaRewardTag').textContent = `+${currentGame.reward} pts`;
       openPage('arena');
-      mountGameEngine(currentGame);
+      mountGame(currentGame);
     }
 
-    function restartCurrentGame() { mountGameEngine(currentGame); }
+    function restartCurrentGame() { mountGame(currentGame); }
     function playNextGame() { launchGame((currentGame.id % GAMES.length) + 1); }
 
-    /* Arena Engines */
-    function mountGameEngine(g) {
+    /* Interactive Engines */
+    function mountGame(g) {
       const stage = document.getElementById('arenaStage');
+      if (g.type === 'ludo') return mountLudo(stage, g.reward);
+      if (g.type === 'chess' || g.type === 'checkers') return mountChess(stage, g.reward);
+      if (g.type === 'blackjack') return mountBlackjack(stage, g.reward);
+      if (g.type === 'card') return mountCardBattle(stage, g.reward);
+      if (g.type === 'g2048') return mount2048(stage, g.reward);
+      if (g.type === 'mines') return mountMines(stage, g.reward);
       if (g.type === 'ttt') return mountTTT(stage, g.reward);
       if (g.type === 'mem') return mountMemory(stage, g.reward);
       if (g.type === 'react') return mountReaction(stage, g.reward);
       if (g.type === 'rps') return mountRPS(stage, g.reward);
+      if (g.type === 'tap') return mountTap(stage, g.reward);
+      if (g.type === 'trivia') return mountTrivia(stage, g.reward);
       if (g.type === 'guess') return mountGuess(stage, g.reward);
       if (g.type === 'math') return mountMath(stage, g.reward);
-      if (g.type === 'tap10') return mountTap(stage, g.reward);
-      if (g.type === 'trivia') return mountTrivia(stage, g.reward);
-      if (g.type === 'cipher') return mountCipher(stage, g.reward);
-      return mountLucky(stage, g.reward);
+      return mountDice(stage, g.reward);
+    }
+
+    function mountLudo(stage, reward) {
+      let pos = 0, ai = 0;
+      stage.innerHTML = `<div style="font-size:15px;font-weight:700;color:var(--gold);">You: <span id="lp">0</span>/30 • AI: <span id="la">0</span>/30</div>
+        <div id="ldice" style="font-size:50px;margin:14px 0;">🎲</div>
+        <button class="btn btn-gold" id="lroll">Roll Dice</button>`;
+      stage.querySelector('#lroll').onclick = () => {
+        const u = Math.floor(Math.random()*6)+1, b = Math.floor(Math.random()*6)+1;
+        pos = Math.min(30, pos + u); ai = Math.min(30, ai + b);
+        stage.querySelector('#lp').textContent = pos; stage.querySelector('#la').textContent = ai;
+        stage.querySelector('#ldice').textContent = `🎲 ${u} vs ${b}`;
+        if (pos >= 30) awardWin(reward, 'Race Won!');
+      };
+    }
+
+    function mountChess(stage, reward) {
+      const init = [
+        '♜','♞','♝','♛','♚','♝','♞','♜',
+        '♟','♟','♟','♟','♟','♟','♟','♟',
+        '','','','','','','','',
+        '','','','','','','','',
+        '','','','','','','','',
+        '','','','','','','','',
+        '♙','♙','♙','♙','♙','♙','♙','♙',
+        '♖','♘','♗','♕','♔','♗','♘','♖'
+      ];
+      let sel = null, moves = 0;
+      const draw = (msg='Tap a white piece, then a square') => {
+        stage.innerHTML = `<div style="font-size:13px;color:var(--accent);margin-bottom:6px;">${msg} • Moves: ${moves}</div><div class="board-8"></div>`;
+        const el = stage.querySelector('.board-8');
+        init.forEach((p, i) => {
+          const r = Math.floor(i/8), c = i%8;
+          const d = document.createElement('div');
+          d.className = `sq-8 ${(r+c)%2===0?'sq-light':'sq-dark'} ${sel===i?'sq-sel':''}`;
+          d.textContent = p;
+          d.onclick = () => {
+            if (sel === null) { if (p) { sel = i; draw(); } }
+            else {
+              if (sel !== i) { init[i] = init[sel]; init[sel] = ''; moves += 1; if (moves === 3) awardWin(reward, 'Tactics Bonus!'); }
+              sel = null; draw();
+            }
+          };
+          el.appendChild(d);
+        });
+      };
+      draw();
+    }
+
+    function mountBlackjack(stage, reward) {
+      let total = Math.floor(Math.random()*7)+10;
+      const draw = (msg='Hit or Stand (Target 21)') => {
+        stage.innerHTML = `<div style="font-size:28px;font-weight:800;color:var(--gold);">Hand: ${total}</div><div style="font-size:13px;margin:8px 0;">${msg}</div>
+          <div class="opts-grid"><button class="btn btn-green" id="hit">Hit Card</button><button class="btn btn-blue" id="stand">Stand</button></div>`;
+        stage.querySelector('#hit').onclick = () => {
+          total += Math.floor(Math.random()*9)+2;
+          if (total > 21) draw('Bust! Restart to try again.');
+          else if (total === 21) { awardWin(reward, 'Blackjack 21!'); draw('21! You Won!'); }
+          else draw();
+        };
+        stage.querySelector('#stand').onclick = () => {
+          const dealer = Math.floor(Math.random()*6)+17;
+          if (total >= dealer) { awardWin(reward, 'Dealer Beat!'); draw(`You ${total} vs Dealer ${dealer} — Win!`); }
+          else draw(`You ${total} vs Dealer ${dealer} — Lose.`);
+        };
+      };
+      draw();
+    }
+
+    function mountCardBattle(stage, reward) {
+      const suits = ['♠','♥','♦','♣'], ranks = ['6','7','8','9','10','J','Q','K','A'];
+      stage.innerHTML = `<div id="cb" style="font-size:38px;margin:14px 0;">🂠 vs 🂠</div><button class="btn btn-gold" id="cd">Draw Tash Card</button>`;
+      stage.querySelector('#cd').onclick = () => {
+        const u = Math.floor(Math.random()*ranks.length), a = Math.floor(Math.random()*ranks.length);
+        const s1 = suits[Math.floor(Math.random()*4)], s2 = suits[Math.floor(Math.random()*4)];
+        stage.querySelector('#cb').textContent = `${ranks[u]}${s1} vs ${ranks[a]}${s2}`;
+        if (u > a) awardWin(reward, 'Card Battle Win!');
+      };
+    }
+
+    function mount2048(stage, reward) {
+      let grid = [2,0,2,0, 0,4,0,0, 0,0,2,0, 0,0,0,0];
+      const draw = () => {
+        stage.innerHTML = `<div style="font-size:13px;color:var(--muted);">Tap tiles to merge & grow</div><div class="grid-4"></div>`;
+        const g = stage.querySelector('.grid-4');
+        grid.forEach((v, i) => {
+          const d = document.createElement('div');
+          d.className = 'tile-4'; d.textContent = v || '';
+          d.onclick = () => {
+            grid[i] = v ? v * 2 : 2;
+            const e = grid.findIndex(x => x === 0);
+            if (e >= 0) grid[e] = 2;
+            if (grid.some(x => x >= 16)) awardWin(reward, 'Merge Master!');
+            draw();
+          };
+          g.appendChild(d);
+        });
+      };
+      draw();
+    }
+
+    function mountMines(stage, reward) {
+      const bomb = Math.floor(Math.random()*16);
+      let safe = 0, over = false;
+      stage.innerHTML = `<div style="font-size:13px;color:var(--ok);">Open 5 safe cells to win</div><div class="grid-4"></div>`;
+      const g = stage.querySelector('.grid-4');
+      for (let i=0;i<16;i++) {
+        const b = document.createElement('button');
+        b.className = 'tile-4'; b.textContent = '?';
+        b.onclick = () => {
+          if (over || b.disabled) return;
+          b.disabled = true;
+          if (i === bomb) { b.textContent = '💣'; over = true; toast('Boom! Restart.'); }
+          else { b.textContent = '💎'; safe += 1; if (safe === 5) { over = true; awardWin(reward, 'Mines Cleared!'); } }
+        };
+        g.appendChild(b);
+      }
     }
 
     function mountTTT(stage, reward) {
       let b = Array(9).fill(''), done = false;
       const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-      const check = () => {
-        for (const [a,c,d] of wins) if (b[a] && b[a]===b[c] && b[a]===b[d]) return b[a];
-        return b.includes('') ? null : 'draw';
-      };
-      const draw = (msg='') => {
-        stage.innerHTML = `<div style="color:var(--accent);font-weight:700;">${msg || 'Your turn (X)'}</div><div class="ttt-board"></div>`;
+      const check = () => { for (const [a,c,d] of wins) if (b[a]&&b[a]===b[c]&&b[a]===b[d]) return b[a]; return b.includes('')?null:'draw'; };
+      const draw = (msg='Your turn (X)') => {
+        stage.innerHTML = `<div style="color:var(--accent);font-weight:700;">${msg}</div><div class="ttt-board"></div>`;
         const grid = stage.querySelector('.ttt-board');
         b.forEach((v, i) => {
-          const btn = document.createElement('button');
-          btn.className = 'ttt-cell'; btn.textContent = v;
+          const btn = document.createElement('button'); btn.className = 'ttt-cell'; btn.textContent = v;
           btn.onclick = () => {
-            if (done || b[i]) return;
-            b[i] = 'X';
+            if (done || b[i]) return; b[i] = 'X';
             let r = check();
-            if (!r) {
-              const empty = b.map((x, idx) => x===''?idx:-1).filter(x=>x>=0);
-              if (empty.length) b[empty[Math.floor(Math.random()*empty.length)]] = 'O';
-              r = check();
-            }
-            if (r === 'X') { done = true; awardWin(reward, 'Tic-Tac-Toe Win!'); draw('You Won!'); }
-            else if (r === 'O') { done = true; draw('AI Won!'); }
-            else if (r === 'draw') { done = true; draw('Draw!'); }
-            else draw();
+            if (!r) { const emp = b.map((x,idx)=>x===''?idx:-1).filter(x=>x>=0); if (emp.length) b[emp[Math.floor(Math.random()*emp.length)]] = 'O'; r = check(); }
+            if (r==='X'){done=true;awardWin(reward,'Win!');draw('You Won!');} else if(r==='O'){done=true;draw('AI Won!');} else if(r==='draw'){done=true;draw('Draw!');} else draw();
           };
           grid.appendChild(btn);
         });
@@ -662,25 +738,18 @@
 
     function mountMemory(stage, reward) {
       const icons = ['🔥','⚡','💎','🎯'];
-      const deck = [...icons, ...icons].sort(() => Math.random()-0.5).map((ic, i) => ({ i, ic, open:false, match:false }));
+      const deck = [...icons,...icons].sort(()=>Math.random()-0.5).map((ic,i)=>({i,ic,open:false,match:false}));
       let picked = [], lock = false;
       const draw = () => {
-        stage.innerHTML = `<div style="color:var(--ok);font-weight:700;">Match all 4 pairs</div><div class="mem-grid"></div>`;
+        stage.innerHTML = `<div style="color:var(--ok);font-weight:700;">Match 4 pairs</div><div class="mem-grid"></div>`;
         const g = stage.querySelector('.mem-grid');
         deck.forEach(c => {
-          const btn = document.createElement('button');
-          btn.className = 'mem-card' + (c.match ? ' matched' : '');
-          btn.textContent = (c.open || c.match) ? c.ic : '?';
+          const btn = document.createElement('button'); btn.className = 'mem-card'+(c.match?' matched':''); btn.textContent = (c.open||c.match)?c.ic:'?';
           btn.onclick = () => {
-            if (lock || c.open || c.match) return;
-            c.open = true; picked.push(c); draw();
-            if (picked.length === 2) {
-              lock = true;
-              const [a, b] = picked;
-              if (a.ic === b.ic) {
-                a.match = b.match = true; picked = []; lock = false; draw();
-                if (deck.every(x => x.match)) awardWin(reward, 'Memory Cleared!');
-              } else setTimeout(() => { a.open = b.open = false; picked = []; lock = false; draw(); }, 600);
+            if (lock||c.open||c.match) return; c.open=true; picked.push(c); draw();
+            if (picked.length===2) { lock=true; const [a,b]=picked;
+              if (a.ic===b.ic){a.match=b.match=true;picked=[];lock=false;draw();if(deck.every(x=>x.match))awardWin(reward,'Matched!');}
+              else setTimeout(()=>{a.open=b.open=false;picked=[];lock=false;draw();},600);
             }
           };
           g.appendChild(btn);
@@ -690,394 +759,57 @@
     }
 
     function mountReaction(stage, reward) {
-      let mode = 'wait', t0 = 0, timer;
-      stage.innerHTML = `<div id="rBox" style="padding:46px 14px;border-radius:14px;background:#7f1d1d;font-weight:800;cursor:pointer;">Wait for GREEN...</div>`;
+      let mode='wait', t0=0;
+      stage.innerHTML = `<div id="rBox" style="padding:48px 14px;border-radius:14px;background:#7f1d1d;font-weight:800;cursor:pointer;">Wait for GREEN...</div>`;
       const box = stage.querySelector('#rBox');
-      timer = setTimeout(() => { mode = 'go'; t0 = Date.now(); box.style.background = '#065f46'; box.textContent = 'TAP NOW!'; }, 1100 + Math.random()*1600);
-      box.onclick = () => {
-        clearTimeout(timer);
-        if (mode === 'go') { const ms = Date.now() - t0; awardWin(reward, `Reflex ${ms}ms!`); box.textContent = `Fast: ${ms}ms!`; }
-        else box.textContent = 'Too early! Tap Restart.';
-      };
+      const tm = setTimeout(()=>{mode='go';t0=Date.now();box.style.background='#065f46';box.textContent='TAP NOW!';},1100+Math.random()*1500);
+      box.onclick=()=>{clearTimeout(tm);if(mode==='go'){const ms=Date.now()-t0;awardWin(reward,`Reflex ${ms}ms!`);box.textContent=`${ms}ms!`;}else box.textContent='Too early!';};
     }
 
     function mountRPS(stage, reward) {
-      stage.innerHTML = `<div id="rpsOut" style="font-size:17px;font-weight:700;color:var(--gold);">Pick Rock, Paper, or Scissors</div>
-        <div class="opts-grid"><button class="btn btn-blue" id="r0">🪨 Rock</button><button class="btn btn-blue" id="r1">📄 Paper</button><button class="btn btn-blue" id="r2">✂️ Scissor</button></div>`;
       const opts = ['rock','paper','scissors'];
-      opts.forEach((u, i) => stage.querySelector('#r'+i).onclick = () => {
-        const ai = opts[Math.floor(Math.random()*3)];
-        const out = stage.querySelector('#rpsOut');
-        if (u === ai) out.textContent = `Draw (${u})`;
-        else if ((u==='rock'&&ai==='scissors')||(u==='paper'&&ai==='rock')||(u==='scissors'&&ai==='paper')) {
-          out.textContent = `You beat ${ai}!`; awardWin(reward, 'RPS Victory!');
-        } else out.textContent = `AI picked ${ai}.`;
+      stage.innerHTML = `<div id="ro" style="font-size:17px;font-weight:700;color:var(--gold);">Pick One</div><div class="opts-grid">${opts.map(o=>`<button class="btn btn-blue rB">${o.toUpperCase()}</button>`).join('')}</div>`;
+      stage.querySelectorAll('.rB').forEach(btn=>btn.onclick=()=>{
+        const u=btn.textContent.toLowerCase(), ai=opts[Math.floor(Math.random()*3)];
+        stage.querySelector('#ro').textContent=`You: ${u} vs AI: ${ai}`;
+        if((u==='rock'&&ai==='scissors')||(u==='paper'&&ai==='rock')||(u==='scissors'&&ai==='paper'))awardWin(reward,'Victory!');
       });
-    }
-
-    function mountGuess(stage, reward) {
-      const secret = Math.floor(Math.random()*20)+1;
-      stage.innerHTML = `<div style="font-size:16px;font-weight:700;">Guess 1 to 20</div><input type="number" id="gIn" style="margin-top:10px;" placeholder="1-20" /><button class="btn btn-green" id="gBtn">Submit</button><div id="gMsg" style="margin-top:8px;color:var(--gold);"></div>`;
-      stage.querySelector('#gBtn').onclick = () => {
-        const v = parseInt(stage.querySelector('#gIn').value, 10);
-        const m = stage.querySelector('#gMsg');
-        if (v === secret) { m.textContent = 'Exact hit!'; awardWin(reward, 'Lucky Guess!'); }
-        else m.textContent = v < secret ? 'Too low!' : 'Too high!';
-      };
-    }
-
-    function mountMath(stage, reward) {
-      const a = Math.floor(Math.random()*15)+3, b = Math.floor(Math.random()*12)+2, ans = a + b;
-      stage.innerHTML = `<div style="font-size:28px;font-weight:800;color:var(--accent);">${a} + ${b} = ?</div><input type="number" id="mIn" style="margin-top:12px;" /><button class="btn btn-green" id="mBtn">Check</button><div id="mMsg" style="margin-top:8px;"></div>`;
-      stage.querySelector('#mBtn').onclick = () => {
-        if (parseInt(stage.querySelector('#mIn').value, 10) === ans) awardWin(reward, 'Math Solved!');
-        else stage.querySelector('#mMsg').textContent = 'Try again!';
-      };
     }
 
     function mountTap(stage, reward) {
-      let n = 0, sec = 6, active = true;
-      stage.innerHTML = `<div style="font-size:15px;">Time: <b id="tSec">6</b>s • Taps: <b id="tCnt">0</b></div><button class="btn btn-gold" style="height:110px;font-size:22px;margin-top:14px;" id="tBtn">TAP FAST!</button>`;
-      const iv = setInterval(() => {
-        sec -= 1;
-        const sEl = stage.querySelector('#tSec');
-        if (!sEl) return clearInterval(iv);
-        sEl.textContent = sec;
-        if (sec <= 0) { clearInterval(iv); active = false; if (n >= 12) awardWin(reward, `${n} Taps!`); else stage.querySelector('#tBtn').textContent = `Scored ${n} (Need 12+)`; }
-      }, 1000);
-      stage.querySelector('#tBtn').onclick = () => { if (!active) return; n += 1; stage.querySelector('#tCnt').textContent = n; beep(500 + n*18, 0.04); };
+      let n=0,s=6,run=true;
+      stage.innerHTML=`<div>Time: <b id="ts">6</b>s • Taps: <b id="tc">0</b></div><button class="btn btn-gold" style="height:110px;font-size:22px;margin-top:14px;" id="tb">TAP!</button>`;
+      const iv=setInterval(()=>{s-=1;const e=stage.querySelector('#ts');if(!e)return clearInterval(iv);e.textContent=s;if(s<=0){clearInterval(iv);run=false;if(n>=12)awardWin(reward,'Fast Tap!');}},1000);
+      stage.querySelector('#tb').onclick=()=>{if(!run)return;n+=1;stage.querySelector('#tc').textContent=n;};
     }
 
     function mountTrivia(stage, reward) {
-      const qs = [
-        ['Planet known as Red Planet?', 'Mars', ['Earth','Mars','Venus','Jupiter']],
-        ['Fastest land animal?', 'Cheetah', ['Lion','Cheetah','Horse','Wolf']],
-        ['HTML stands for?', 'HyperText Markup Language', ['High Text Machine','HyperText Markup Language','Home Tool Link','None']]
-      ];
-      const [q, ans, opts] = qs[Math.floor(Math.random()*qs.length)];
-      stage.innerHTML = `<div style="font-size:17px;font-weight:700;">${q}</div><div class="opts-grid">${opts.map(o=>`<button class="btn btn-ghost tOpt">${o}</button>`).join('')}</div><div id="trMsg" style="margin-top:10px;color:var(--ok);"></div>`;
-      stage.querySelectorAll('.tOpt').forEach(btn => btn.onclick = () => {
-        if (btn.textContent === ans) awardWin(reward, 'Trivia Correct!');
-        stage.querySelector('#trMsg').textContent = btn.textContent === ans ? 'Correct!' : `Answer: ${ans}`;
-      });
+      const qs=[['Capital of Bangladesh?','Dhaka',['Khulna','Dhaka','Sylhet','Rajshahi']],['Pieces in Chess per side?','16',['12','16','18','20']],['Cards in standard Tash deck?','52',['48','50','52','54']]];
+      const [q,a,opts]=qs[Math.floor(Math.random()*qs.length)];
+      stage.innerHTML=`<div style="font-size:17px;font-weight:700;">${q}</div><div class="opts-grid">${opts.map(o=>`<button class="btn btn-ghost tO">${o}</button>`).join('')}</div><div id="tm" style="margin-top:10px;color:var(--ok);"></div>`;
+      stage.querySelectorAll('.tO').forEach(b=>b.onclick=()=>{stage.querySelector('#tm').textContent=b.textContent===a?'Correct!':`Answer: ${a}`;if(b.textContent===a)awardWin(reward,'Quiz Win!');});
     }
 
-    function mountCipher(stage, reward) {
-      const code = String(Math.floor(100 + Math.random()*899));
-      stage.innerHTML = `<div style="font-size:13px;color:var(--muted);">Memorize Code: <b style="color:var(--gold);font-size:18px;">${code}</b></div><input type="number" id="cIn" style="margin-top:12px;" placeholder="Enter 3-digit code" /><button class="btn btn-blue" id="cBtn">Unlock</button><div id="cMsg" style="margin-top:8px;"></div>`;
-      stage.querySelector('#cBtn').onclick = () => {
-        if (stage.querySelector('#cIn').value.trim() === code) awardWin(reward, 'Cipher Cracked!');
-        else stage.querySelector('#cMsg').textContent = 'Wrong code!';
-      };
+    function mountGuess(stage, reward) {
+      const sec=Math.floor(Math.random()*20)+1;
+      stage.innerHTML=`<div style="font-size:16px;font-weight:700;">Guess 1 to 20</div><input type="number" id="gi" style="margin-top:10px;" placeholder="Enter 1 to 20" /><button class="btn btn-green" id="gb">Check</button><div id="gm" style="margin-top:8px;color:var(--gold);"></div>`;
+      stage.querySelector('#gb').onclick=()=>{const v=parseInt(stage.querySelector('#gi').value,10);stage.querySelector('#gm').textContent=v===sec?'Exact hit!':(v<sec?'Too low!':'Too high!');if(v===sec)awardWin(reward,'Exact Guess!');};
     }
 
-    function mountLucky(stage, reward) {
-      stage.innerHTML = `<div id="lIcon" style="font-size:52px;margin:12px 0;">🎁</div><button class="btn btn-gold" id="lBtn">Open Vault</button><div id="lMsg" style="margin-top:10px;color:var(--gold);"></div>`;
-      stage.querySelector('#lBtn').onclick = () => {
-        const hit = Math.random() > 0.35;
-        stage.querySelector('#lIcon').textContent = hit ? '💎' : '💨';
-        stage.querySelector('#lMsg').textContent = hit ? 'Jackpot!' : 'Empty vault, try again!';
-        if (hit) awardWin(reward, 'Vault Loot!');
-      };
+    function mountMath(stage, reward) {
+      const a=Math.floor(Math.random()*15)+2,b=Math.floor(Math.random()*12)+2,ans=a+b;
+      stage.innerHTML=`<div style="font-size:28px;font-weight:800;color:var(--accent);">${a} + ${b} = ?</div><input type="number" id="mi" style="margin-top:12px;" /><button class="btn btn-green" id="mb">Submit</button><div id="mm" style="margin-top:8px;"></div>`;
+      stage.querySelector('#mb').onclick=()=>{if(parseInt(stage.querySelector('#mi').value,10)===ans)awardWin(reward,'Solved!');else stage.querySelector('#mm').textContent='Try again!';};
+    }
+
+    function mountDice(stage, reward) {
+      stage.innerHTML=`<div id="di" style="font-size:50px;margin:14px 0;">🎲</div><button class="btn btn-gold" id="db">Roll (4+ Wins)</button>`;
+      stage.querySelector('#db').onclick=()=>{const v=Math.floor(Math.random()*6)+1;stage.querySelector('#di').textContent=`🎲 ${v}`;if(v>=4)awardWin(reward,'Lucky Roll!');};
     }
 
     document.getElementById('featuredGrid').innerHTML = GAMES.slice(0, 4).map(gameCardHTML).join('');
     renderChips();
     renderHome();
-  </script>
-</body>
-</html>ceholderceholder="Enter 1 to 20..." />
-          <button class="btn btn-success" onclick="submitGuess()">Check Guess</button>
-          <button class="btn btn-primary" onclick="resetGuess()">New Number</button>
-        </div>
-
-        <!-- Game 3: Memory Card Match -->
-        <div id="gameMem" class="game-box hidden">
-          <div style="font-weight:600;color:#e2e8f0;">Memory Card Match</div>
-          <div id="memStatus" style="font-size:13px;color:#34d399;margin-top:4px;">Match all 4 pairs = +25 pts</div>
-          <div class="mem-grid" id="memGrid"></div>
-          <button class="btn btn-primary" onclick="initMemory()">Shuffle Cards</button>
-        </div>
-      </div>
-
-      <div id="profileSection" class="card hidden">
-        <h2>👤 Your Profile</h2>
-        <p style="font-size:14px;color:#cbd5e1;margin-bottom:10px;">
-          Name: <strong id="profileName" style="color:#fff;">-</strong>
-        </p>
-        <p style="font-size:13px;color:#94a3b8;margin-bottom:12px;">
-          All your points and game rewards are saved automatically on this device.
-        </p>
-        <button class="btn btn-danger" onclick="signOutUser()">Sign Out</button>
-      </div>
-    </div>
-  </div>
-
-  <footer class="creator-footer">
-    <img src="https://i.ibb.co.com/Cp0v6XrL/Gemini-Generated-Image-aaa091bb7d085506.jpg" alt="A.R. Rocky" />
-    <span>Creator: A.R. Rocky</span>
-  </footer>
-
-  <script>
-    let user = localStorage.getItem('mfa_user') || '';
-    let points = parseInt(localStorage.getItem('mfa_points') || '0', 10);
-    let adsCount = parseInt(localStorage.getItem('mfa_ads') || '0', 10);
-    let lastBonusDate = localStorage.getItem('mfa_bonus_date') || '';
-
-    function saveData() {
-      localStorage.setItem('mfa_user', user);
-      localStorage.setItem('mfa_points', String(points));
-      localStorage.setItem('mfa_ads', String(adsCount));
-      localStorage.setItem('mfa_bonus_date', lastBonusDate);
-    }
-
-    function addPoints(amount, msg) {
-      points += amount;
-      saveData();
-      updateUI();
-      showMsg(msg);
-    }
-
-    function showMsg(text) {
-      const el = document.getElementById('statusMsg');
-      el.textContent = text;
-      setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 3000);
-    }
-
-    function updateUI() {
-      if (user) {
-        document.getElementById('loginView').classList.add('hidden');
-        document.getElementById('appView').classList.remove('hidden');
-        document.getElementById('welcomeText').textContent = 'Welcome, ' + user;
-        document.getElementById('profileName').textContent = user;
-        document.getElementById('pointsDisplay').textContent = points;
-        document.getElementById('adsDisplay').textContent = adsCount;
-
-        const today = new Date().toDateString();
-        const bonusBtn = document.getElementById('dailyBonusBtn');
-        if (lastBonusDate === today) {
-          bonusBtn.textContent = 'Daily Bonus Claimed ✓';
-          bonusBtn.disabled = true;
-          bonusBtn.style.opacity = '0.6';
-        } else {
-          bonusBtn.textContent = 'Claim Daily Bonus (+25)';
-          bonusBtn.disabled = false;
-          bonusBtn.style.opacity = '1';
-        }
-      } else {
-        document.getElementById('loginView').classList.remove('hidden');
-        document.getElementById('appView').classList.add('hidden');
-      }
-    }
-
-    function loginUser() {
-      const name = document.getElementById('usernameInput').value.trim();
-      if (!name) return alert('Please enter your name');
-      user = name;
-      saveData();
-      updateUI();
-    }
-
-    function signOutUser() {
-      user = '';
-      localStorage.removeItem('mfa_user');
-      updateUI();
-    }
-
-    function watchAdEarn() {
-      adsCount += 1;
-      addPoints(10, '+10 Points added!');
-      if (window.AndroidBridge && typeof window.AndroidBridge.showAd === 'function') {
-        window.AndroidBridge.showAd();
-      }
-    }
-
-    function claimDailyBonus() {
-      const today = new Date().toDateString();
-      if (lastBonusDate === today) return;
-      lastBonusDate = today;
-      addPoints(25, 'Daily Bonus +25 Points!');
-    }
-
-    function switchTab(tab) {
-      const isGames = tab === 'games';
-      document.getElementById('gamesSection').classList.toggle('hidden', !isGames);
-      document.getElementById('profileSection').classList.toggle('hidden', isGames);
-      document.getElementById('tabGamesBtn').classList.toggle('active', isGames);
-      document.getElementById('tabProfileBtn').classList.toggle('active', !isGames);
-    }
-
-    function selectGame(name) {
-      document.getElementById('gameTTT').classList.toggle('hidden', name !== 'ttt');
-      document.getElementById('gameGuess').classList.toggle('hidden', name !== 'guess');
-      document.getElementById('gameMem').classList.toggle('hidden', name !== 'mem');
-
-      document.getElementById('pickTTT').classList.toggle('active', name === 'ttt');
-      document.getElementById('pickGuess').classList.toggle('active', name === 'guess');
-      document.getElementById('pickMem').classList.toggle('active', name === 'mem');
-    }
-
-    /* --- Tic-Tac-Toe --- */
-    let tttBoard = Array(9).fill('');
-    let tttOver = false;
-    const wins = [
-      [0,1,2],[3,4,5],[6,7,8],
-      [0,3,6],[1,4,7],[2,5,8],
-      [0,4,8],[2,4,6]
-    ];
-
-    function checkWinner(board) {
-      for (const [a,b,c] of wins) {
-        if (board[a] && board[a] === board[b] && board[a] === board[c]) return board[a];
-      }
-      return board.includes('') ? null : 'draw';
-    }
-
-    function initTTT() {
-      tttBoard = Array(9).fill('');
-      tttOver = false;
-      document.getElementById('tttStatus').textContent = 'Your turn! Win = +15 pts';
-      renderTTT();
-    }
-
-    function renderTTT() {
-      const el = document.getElementById('tttBoard');
-      el.innerHTML = '';
-      tttBoard.forEach((val, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'ttt-cell';
-        btn.textContent = val;
-        btn.style.color = val === 'X' ? '#38bdf8' : '#fbbf24';
-        btn.onclick = () => moveTTT(idx);
-        el.appendChild(btn);
-      });
-    }
-
-    function moveTTT(idx) {
-      if (tttOver || tttBoard[idx]) return;
-      tttBoard[idx] = 'X';
-      let res = checkWinner(tttBoard);
-      if (res) return finishTTT(res);
-
-      const empty = tttBoard.map((v, i) => v === '' ? i : -1).filter(i => i !== -1);
-      if (empty.length) {
-        const aiPick = empty[Math.floor(Math.random() * empty.length)];
-        tttBoard[aiPick] = 'O';
-      }
-      res = checkWinner(tttBoard);
-      if (res) return finishTTT(res);
-      renderTTT();
-    }
-
-    function finishTTT(res) {
-      tttOver = true;
-      renderTTT();
-      if (res === 'X') {
-        document.getElementById('tttStatus').textContent = 'You Won! +15 Points';
-        addPoints(15, 'Tic-Tac-Toe Win: +15 pts!');
-      } else if (res === 'O') {
-        document.getElementById('tttStatus').textContent = 'AI Won! Try again.';
-      } else {
-        document.getElementById('tttStatus').textContent = 'Draw Match!';
-      }
-    }
-
-    /* --- Number Guess --- */
-    let secretNum = 1;
-    let tries = 0;
-
-    function resetGuess() {
-      secretNum = Math.floor(Math.random() * 20) + 1;
-      tries = 0;
-      document.getElementById('guessInput').value = '';
-      document.getElementById('guessHint').textContent = 'New number set! Win = +20 pts';
-    }
-
-    function submitGuess() {
-      const val = parseInt(document.getElementById('guessInput').value, 10);
-      if (!val || val < 1 || val > 20) {
-        document.getElementById('guessHint').textContent = 'Enter a number between 1 and 20.';
-        return;
-      }
-      tries += 1;
-      if (val === secretNum) {
-        document.getElementById('guessHint').textContent = `Correct in ${tries} tries! +20 pts`;
-        addPoints(20, 'Number Guess Win: +20 pts!');
-        secretNum = Math.floor(Math.random() * 20) + 1;
-        tries = 0;
-      } else if (val < secretNum) {
-        document.getElementById('guessHint').textContent = 'Too low! Try a higher number.';
-      } else {
-        document.getElementById('guessHint').textContent = 'Too high! Try a lower number.';
-      }
-    }
-
-    /* --- Memory Match --- */
-    const emojis = ['🔥','⚡','🎯','💎'];
-    let memCards = [];
-    let flipped = [];
-    let matchedCount = 0;
-    let memLock = false;
-
-    function initMemory() {
-      const deck = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
-      memCards = deck.map((icon, id) => ({ id, icon, open: false, matched: false }));
-      flipped = [];
-      matchedCount = 0;
-      memLock = false;
-      document.getElementById('memStatus').textContent = 'Match all 4 pairs = +25 pts';
-      renderMemory();
-    }
-
-    function renderMemory() {
-      const grid = document.getElementById('memGrid');
-      grid.innerHTML = '';
-      memCards.forEach(card => {
-        const btn = document.createElement('button');
-        btn.className = 'mem-card' + (card.matched ? ' matched' : '');
-        btn.textContent = (card.open || card.matched) ? card.icon : '?';
-        btn.onclick = () => flipCard(card.id);
-        grid.appendChild(btn);
-      });
-    }
-
-    function flipCard(id) {
-      if (memLock) return;
-      const card = memCards.find(c => c.id === id);
-      if (!card || card.open || card.matched) return;
-
-      card.open = true;
-      flipped.push(card);
-      renderMemory();
-
-      if (flipped.length === 2) {
-        memLock = true;
-        const [a, b] = flipped;
-        if (a.icon === b.icon) {
-          a.matched = b.matched = true;
-          matchedCount += 1;
-          flipped = [];
-          memLock = false;
-          renderMemory();
-          if (matchedCount === emojis.length) {
-            document.getElementById('memStatus').textContent = 'All Matched! +25 Points';
-            addPoints(25, 'Memory Match Win: +25 pts!');
-          }
-        } else {
-          setTimeout(() => {
-            a.open = b.open = false;
-            flipped = [];
-            memLock = false;
-            renderMemory();
-          }, 650);
-        }
-      }
-    }
-
-    updateUI();
-    initTTT();
-    resetGuess();
-    initMemory();
   </script>
 </body>
 </html>
